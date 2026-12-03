@@ -49,8 +49,8 @@ Instrument Sans, Newsreader and JetBrains Mono use the SIL Open Font License 1.1
 - `react` 18.3.1: MIT. [LICENSE](LICENSES/dependencies/react/LICENSE)
 - `react-dom` 18.3.1: See upstream package. [LICENSE](LICENSES/dependencies/react-dom/LICENSE)
 - `react-is` 18.3.1: MIT. [LICENSE](LICENSES/dependencies/react-is/LICENSE)
-- `react-router` 7.18.3: MIT. [LICENSE.md](LICENSES/dependencies/react-router/LICENSE.md)
-- `react-router-dom` 7.18.3: MIT. [LICENSE.md](LICENSES/dependencies/react-router-dom/LICENSE.md)
+- `react-router` 7.18.7: MIT. [LICENSE.md](LICENSES/dependencies/react-router/LICENSE.md)
+- `react-router-dom` 7.18.7: MIT. [LICENSE.md](LICENSES/dependencies/react-router-dom/LICENSE.md)
 - `react-smooth` 4.0.4: MIT. [LICENSE](LICENSES/dependencies/react-smooth/LICENSE)
 - `react-transition-group` 4.4.5: BSD-3-Clause. [LICENSE](LICENSES/dependencies/react-transition-group/LICENSE)
 - `@babel/runtime` 7.29.7: MIT. [LICENSE](LICENSES/dependencies/@babel/runtime/LICENSE)
@@ -58,7 +58,7 @@ Instrument Sans, Newsreader and JetBrains Mono use the SIL Open Font License 1.1
 - `recharts` 2.15.4: See upstream package. [LICENSE](LICENSES/dependencies/recharts/LICENSE)
 - `recharts-scale` 0.4.5: MIT. [LICENSE](LICENSES/dependencies/recharts-scale/LICENSE)
 - `scheduler` 0.23.2: MIT. [LICENSE](LICENSES/dependencies/scheduler/LICENSE)
-- `set-cookie-parser` 2.7.2: MIT. [LICENSE](LICENSES/dependencies/set-cookie-parser/LICENSE)
+- `set-cookie-parser` 2.7.3: MIT. [LICENSE](LICENSES/dependencies/set-cookie-parser/LICENSE)
 - `tiny-invariant` 1.3.3: MIT. [LICENSE](LICENSES/dependencies/tiny-invariant/LICENSE)
 - `victory-vendor` 36.9.2: [Project MIT license](LICENSES/dependencies/victory-vendor/LICENSE) and [vendored license texts](LICENSES/dependencies/victory-vendor/vendored).
 
