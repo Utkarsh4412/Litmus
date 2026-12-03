@@ -734,7 +734,7 @@ def ground(
     """Parse a provider output (``structured`` / ``text``) and validate it."""
     raw = parse_structured(output.get("structured"), output.get("text"))
     if output.get("truncated"):
-        # A reply cut off at the token limit is never shown or salvaged, even when
+        # D-26: a reply cut off at the token limit is never shown or salvaged, even when
         # a fragment parses and one handle inside it validates.
         return (
             GroundedAnswer(

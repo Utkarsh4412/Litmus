@@ -1,8 +1,8 @@
-# GDPR guide for Litmus deployers
+# GDPR guide for EvalRAG deployers
 
 > **This is not legal advice.** It describes what the software does so that you, the deployer and data controller, can do your own assessment with your DPO or counsel. The features below help you meet GDPR obligations. They do not make a deployment compliant on their own.
 
-Litmus processes whatever you ingest and whatever your users ask. If either can contain personal data (CVs, support tickets, HR policies with names, questions that mention a colleague), the GDPR applies to your deployment and you are the controller.
+EvalRAG processes whatever you ingest and whatever your users ask. If either can contain personal data (CVs, support tickets, HR policies with names, questions that mention a colleague), the GDPR applies to your deployment and you are the controller.
 
 - [What personal data the system processes](#what-personal-data-the-system-processes)
 - [Where it is stored](#where-it-is-stored)
@@ -22,7 +22,7 @@ Litmus processes whatever you ingest and whatever your users ask. If either can 
 
 | Category | Examples | Source |
 |---|---|---|
-| Document content | Names, emails, phone numbers, NIR, IBANs in uploaded files | Uploaders via `POST /ingest` or `tools/ingest.py` |
+| Document content | Names, emails, phone numbers, NIR, IBANs in uploaded files | Uploaders via `POST /ingest` or `scripts/ingest.py` |
 | Document metadata | Filename, owner, source key, ingestion time | Ingestion |
 | Questions and answers | Free text typed by users; answers quoting documents | `/ask`, `/compare`, eval runs |
 | Knowledge-graph triples | Entities extracted from chunks ("Alice, works_at, Acme") | `POST /graph/build` |
@@ -31,7 +31,7 @@ Litmus processes whatever you ingest and whatever your users ask. If either can 
 | Logs | Request ids, paths, error messages | All components |
 | Human ratings | Question, answer, rating, free-text comment | `/eval` rating endpoints |
 
-Litmus processes no special-category data (art. 9) on purpose. If your documents contain health, union or other special-category data, you need an art. 9 condition and should seriously consider `PII_MODE_INGEST=reject` for that corpus or leaving it out altogether.
+EvalRAG processes no special-category data (art. 9) on purpose. If your documents contain health, union or other special-category data, you need an art. 9 condition and should seriously consider `PII_MODE_INGEST=reject` for that corpus or leaving it out altogether.
 
 ## Where it is stored
 
@@ -45,12 +45,12 @@ Litmus processes no special-category data (art. 9) on purpose. If your documents
 | Postgres `api_key_usage` | Per-request accounting | Postgres | `usage` target | Not purged automatically |
 | Audit log | Access decisions (added by the access-control module) | Postgres | Registered by that module | `RETENTION_AUDIT_DAYS` |
 | Human ratings | Question, answer, comment | `data/human_ratings/ratings.jsonl` | Manual (see below) | Manual |
-| Logs | JSON lines | stdout and `LOG_DIR/litmus.log` (rotated, 5 × 10 MB) | Rotation | Rotation, or your log pipeline's policy |
+| Logs | JSON lines | stdout and `LOG_DIR/evalrag.log` (rotated, 5 × 10 MB) | Rotation | Rotation, or your log pipeline's policy |
 | Langfuse / W&B (optional) | Traces, eval tables | Those services | In those services | Their settings |
 
 ## PII detection and masking
 
-`backend/src/litmus/governance/privacy/pii.py` finds personal data with patterns **and validation**, so numbers of the right shape but a wrong check digit are left alone:
+`app/privacy/pii.py` finds personal data with patterns **and validation**, so numbers of the right shape but a wrong check digit are left alone:
 
 | Type | Placeholder | Validation |
 |---|---|---|
@@ -77,7 +77,7 @@ Where it applies:
 - Detection covers the formats above, mostly French ones. Other national identifiers, postal addresses and dates of birth are not detected.
 - SIREN is a bare 9-digit number with a 1-in-10 check, so `mask` will sometimes mask an unrelated number. That is the conservative failure.
 - **Questions are not masked before they reach the LLM**, only before they are stored in traces and logs. Answering a question needs the question.
-- Masking is irreversible. Keep the originals elsewhere if you need them. Litmus does not keep them.
+- Masking is irreversible. Keep the originals elsewhere if you need them. EvalRAG does not keep them.
 
 ## Lawful basis
 
@@ -146,7 +146,7 @@ How it works:
    - `usage`: for a principal, their `api_key_usage` rows. The key itself remains: deactivate it with `POST /admin/keys/{id}/deactivate`.
 3. **Report.** If any target fails, the response is `503` with the partial report as `detail`. **Every target is idempotent**, so repeat the request until it returns 200.
 
-A principal is identified by the API key's numeric id or its name until the access-control module introduces principals. Other stores register their own targets with `litmus.governance.privacy.erasure.register_erasure_target(name, fn)`.
+A principal is identified by the API key's numeric id or its name until the access-control module introduces principals. Other stores register their own targets with `app.privacy.erasure.register_erasure_target(name, fn)`.
 
 Not covered automatically, so handle these by hand:
 
@@ -180,7 +180,7 @@ curl -H "X-Admin-Key: $ADMIN_KEY" http://localhost:8011/privacy/export/42 > expo
 }
 ```
 
-`complete: false` with `errors` naming the sections means a store could not be read. Retry before you send the export. Answer within one month (art. 12(3)). The export covers what Litmus stores. Add what your other systems hold about the person.
+`complete: false` with `errors` naming the sections means a store could not be read. Retry before you send the export. Answer within one month (art. 12(3)). The export covers what EvalRAG stores. Add what your other systems hold about the person.
 
 ## Subprocessors
 

@@ -17,7 +17,7 @@ Usage:
 
     # Or inside the running backend container (its cache is the same mount):
     docker compose --env-file .env -f infra/docker-compose.yml \\
-        exec backend python /tools/download_models.py
+        exec backend python /scripts/download_models.py
 """
 from __future__ import annotations
 

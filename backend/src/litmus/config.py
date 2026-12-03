@@ -255,7 +255,7 @@ class Settings(BaseSettings):
         default="http://localhost:11434", description="Ollama API host."
     )
     ollama_model: str = Field(
-        default="llama3.1:8b", min_length=1, description="Ollama model name."
+        default="qwen3:1.7b", min_length=1, description="Ollama model name."
     )
 
     # Evaluation Models
@@ -360,7 +360,7 @@ class Settings(BaseSettings):
         default="",
         description=(
             "TOML file of per-model prices (USD per million input/output tokens). "
-            "Defaults to the table packaged in litmus/observability/data/."
+            "Defaults to the table packaged in litmus/data/."
         ),
     )
 
@@ -804,10 +804,9 @@ class Settings(BaseSettings):
             logger.info("Local generator (Ollama) at %s", self.ollama_host)
 
         if not self.anthropic_api_key:
-            warnings.append(
-                "ANTHROPIC_API_KEY is not set. Evaluation (LLM judge), graph "
-                "extraction and the agentic strategy will be unavailable."
-            )
+            warnings.append("ANTHROPIC_API_KEY is not set. The LLM judge is unavailable.")
+            if self.generator_provider != "local":
+                warnings.append("Graph and Agentic need Anthropic credentials in cloud mode.")
 
         if self.langfuse_public_key and not self.langfuse_secret_key:
             warnings.append(

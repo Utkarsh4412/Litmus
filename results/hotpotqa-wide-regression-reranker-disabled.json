@@ -1,0 +1,262 @@
+{
+  "date": "2026-11-27T14:57:05.139526+00:00",
+  "git_commit": "3bea8c94fb52da64d7f68909ff798fe384b7b318",
+  "dataset_version": "hotpotqa-v1-distractor-validation@1908d6afbbead072334abe2965f91bd2709910ab",
+  "seed": 1729,
+  "models": {
+    "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2"
+  },
+  "configuration": {
+    "thresholds": {
+      "ndcg_at_10": 0.02,
+      "recall_at_10": 0.02
+    },
+    "bootstrap_draws": 2000,
+    "rule": "upper bound of paired 95% CI < negative allowed drop"
+  },
+  "baseline": {
+    "file": "hotpotqa-wide-retrieval-local-wide-1024.json",
+    "sha256": "c932e2b5f9821f21bf333bcf6fadd49b93bc0870f276a4aabc0187ce0524af11",
+    "commit": "3bea8c94fb52da64d7f68909ff798fe384b7b318"
+  },
+  "candidate": {
+    "file": "wide-reranker-disabled-replay.json",
+    "sha256": "14aaa042300f65f3de42608a04ee32a65941732a4c4712423b826394f3046db8",
+    "commit": "3bea8c94fb52da64d7f68909ff798fe384b7b318",
+    "replay": {
+      "mode": "recorded_ablation",
+      "disabled_stage": "cross-encoder reranker",
+      "target_lane": "hybrid-reranker",
+      "measured_source_lane": "hybrid-rrf",
+      "original_file": "hotpotqa-wide-retrieval-local-wide-1024.json"
+    }
+  },
+  "status": "FAIL",
+  "checks": [
+    {
+      "lane": "agentic-scripted",
+      "metric": "ndcg_at_10",
+      "paired_questions": 1024,
+      "baseline_mean": 0.7806358308969422,
+      "candidate_mean": 0.7806358308969422,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max_drop": 0.02,
+      "status": "PASS"
+    },
+    {
+      "lane": "agentic-scripted",
+      "metric": "recall_at_10",
+      "paired_questions": 1024,
+      "baseline_mean": 0.8955078125,
+      "candidate_mean": 0.8955078125,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max_drop": 0.02,
+      "status": "PASS"
+    },
+    {
+      "lane": "agentic-scripted-reranker",
+      "metric": "ndcg_at_10",
+      "paired_questions": 1024,
+      "baseline_mean": 0.8895684854158874,
+      "candidate_mean": 0.8895684854158874,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max_drop": 0.02,
+      "status": "PASS"
+    },
+    {
+      "lane": "agentic-scripted-reranker",
+      "metric": "recall_at_10",
+      "paired_questions": 1024,
+      "baseline_mean": 0.94091796875,
+      "candidate_mean": 0.94091796875,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max_drop": 0.02,
+      "status": "PASS"
+    },
+    {
+      "lane": "bm25-only",
+      "metric": "ndcg_at_10",
+      "paired_questions": 1024,
+      "baseline_mean": 0.7708264070814437,
+      "candidate_mean": 0.7708264070814437,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max_drop": 0.02,
+      "status": "PASS"
+    },
+    {
+      "lane": "bm25-only",
+      "metric": "recall_at_10",
+      "paired_questions": 1024,
+      "baseline_mean": 0.890625,
+      "candidate_mean": 0.890625,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max_drop": 0.02,
+      "status": "PASS"
+    },
+    {
+      "lane": "dense-only",
+      "metric": "ndcg_at_10",
+      "paired_questions": 1024,
+      "baseline_mean": 0.7717466400901554,
+      "candidate_mean": 0.7717466400901554,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max_drop": 0.02,
+      "status": "PASS"
+    },
+    {
+      "lane": "dense-only",
+      "metric": "recall_at_10",
+      "paired_questions": 1024,
+      "baseline_mean": 0.837890625,
+      "candidate_mean": 0.837890625,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max_drop": 0.02,
+      "status": "PASS"
+    },
+    {
+      "lane": "graph-title-reranker",
+      "metric": "ndcg_at_10",
+      "paired_questions": 1024,
+      "baseline_mean": 0.8965842189565727,
+      "candidate_mean": 0.8965842189565727,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max_drop": 0.02,
+      "status": "PASS"
+    },
+    {
+      "lane": "graph-title-reranker",
+      "metric": "recall_at_10",
+      "paired_questions": 1024,
+      "baseline_mean": 0.9541015625,
+      "candidate_mean": 0.9541015625,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max_drop": 0.02,
+      "status": "PASS"
+    },
+    {
+      "lane": "hybrid-reranker",
+      "metric": "ndcg_at_10",
+      "paired_questions": 1024,
+      "baseline_mean": 0.8906897985529795,
+      "candidate_mean": 0.816709737920613,
+      "delta": -0.0739800606323665,
+      "ci95": [
+        -0.08339653508029227,
+        -0.06509052945324686
+      ],
+      "max_drop": 0.02,
+      "status": "FAIL"
+    },
+    {
+      "lane": "hybrid-reranker",
+      "metric": "recall_at_10",
+      "paired_questions": 1024,
+      "baseline_mean": 0.94140625,
+      "candidate_mean": 0.90771484375,
+      "delta": -0.03369140625,
+      "ci95": [
+        -0.04248046875,
+        -0.02490234375
+      ],
+      "max_drop": 0.02,
+      "status": "FAIL"
+    },
+    {
+      "lane": "hybrid-round-robin",
+      "metric": "ndcg_at_10",
+      "paired_questions": 1024,
+      "baseline_mean": 0.8050879964473561,
+      "candidate_mean": 0.8050879964473561,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max_drop": 0.02,
+      "status": "PASS"
+    },
+    {
+      "lane": "hybrid-round-robin",
+      "metric": "recall_at_10",
+      "paired_questions": 1024,
+      "baseline_mean": 0.89306640625,
+      "candidate_mean": 0.89306640625,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max_drop": 0.02,
+      "status": "PASS"
+    },
+    {
+      "lane": "hybrid-rrf",
+      "metric": "ndcg_at_10",
+      "paired_questions": 1024,
+      "baseline_mean": 0.816709737920613,
+      "candidate_mean": 0.816709737920613,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max_drop": 0.02,
+      "status": "PASS"
+    },
+    {
+      "lane": "hybrid-rrf",
+      "metric": "recall_at_10",
+      "paired_questions": 1024,
+      "baseline_mean": 0.90771484375,
+      "candidate_mean": 0.90771484375,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "max_drop": 0.02,
+      "status": "PASS"
+    }
+  ]
+}

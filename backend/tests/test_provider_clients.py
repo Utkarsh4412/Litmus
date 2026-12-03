@@ -48,6 +48,67 @@ def ollama(monkeypatch, settings):
 
 
 class TestOllama:
+    async def test_chat_tool_turns_forward_results_and_count_usage(self, ollama):
+        def respond(request):
+            payload = json.loads(request.content)
+            if len(payload["messages"]) == 2:
+                name, args = "search", {"query": "BM25"}
+            else:
+                assert payload["messages"][-1] == {
+                    "role": "tool", "tool_name": "search", "content": "S1: document",
+                }
+                name, args = "finish", {"answer": "Grounded [S1]."}
+            return httpx.Response(200, json={
+                "message": {"role": "assistant", "content": "", "tool_calls": [
+                    {"function": {"name": name, "arguments": args}}
+                ]},
+                "prompt_eval_count": 4,
+                "eval_count": 2,
+            })
+
+        async def search(args):
+            assert args == {"query": "BM25"}
+            return "S1: document"
+
+        async def finish(args):
+            assert args == {"answer": "Grounded [S1]."}
+            return "ok"
+
+        ollama.respond = respond
+        result = await local.tool_use_loop(
+            model="test", system="system", user_message="question",
+            tools=[{"name": name, "description": name, "input_schema": {"type": "object"}}
+                   for name in ("search", "finish")],
+            tool_handlers={"search": search, "finish": finish},
+            max_iters=3, max_tokens=64, terminal_tools={"finish"},
+        )
+        assert result["stop_reason"] == "terminal_tool"
+        assert result["iterations"] == 2
+        assert [result["input_tokens"], result["output_tokens"]] == [8, 4]
+        assert all(r.url.path == "/api/chat" for r in ollama.requests)
+
+    async def test_constrained_generation_reports_truncation(self, ollama):
+        shape = {"type": "array", "items": {"type": "string"}}
+        ollama.respond = lambda _: httpx.Response(
+            200, json={"response": '["BM25"', "done_reason": "length"}
+        )
+        out = await local.generate_with_usage(
+            model="test", prompt="entities", response_format=shape,
+        )
+        assert out["truncated"] is True
+        sent = json.loads(ollama.requests[0].content)
+        assert sent["format"] == shape and sent["think"] is False
+
+    async def test_retries_one_transient_local_server_error(self, ollama):
+        def respond(_):
+            if len(ollama.requests) == 1:
+                return httpx.Response(500, json={"error": "cold runner"})
+            return httpx.Response(200, json={"response": "ready"})
+
+        ollama.respond = respond
+        assert await local.generate(model="test", prompt="p") == "ready"
+        assert len(ollama.requests) == 2
+
     async def test_request_shape_and_usage(self, ollama):
         ollama.respond = lambda r: httpx.Response(
             200, json={"response": "  Bonjour.  ", "prompt_eval_count": 31, "eval_count": 4}

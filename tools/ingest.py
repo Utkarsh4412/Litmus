@@ -1,7 +1,7 @@
 """Ingest the project's documents into the vector store.
 
-Picks up everything under data/docs/. README.md, docs/architecture.md and
-docs/guides/rag-walkthrough.md are added only with --with-meta: the golden datasets are labelled
+Picks up everything under data/docs/. The top-level README, EvalRAG.md and
+LEARN.md are added only with --with-meta: the golden datasets are labelled
 against data/docs alone, so documentation edits must not change the corpus
 they are evaluated on.
 
@@ -26,7 +26,7 @@ from litmus.retrieval.ingest import enqueue_document  # noqa: E402
 from litmus.retrieval.ingest_parsers import SUPPORTED_EXTENSIONS  # noqa: E402
 
 DEFAULT_DOCS = ROOT / "data" / "docs"
-META_FILES = [ROOT / "README.md", ROOT / "docs/architecture.md", ROOT / "docs/guides/rag-walkthrough.md"]
+META_FILES = [ROOT / "README.md", ROOT / "EvalRAG.md", ROOT / "LEARN.md"]
 
 
 def _collect(root: Path, include_meta: bool) -> list[Path]:
@@ -87,7 +87,7 @@ async def main() -> int:
     meta.add_argument(
         "--with-meta",
         action="store_true",
-        help="Also ingest README.md, docs/architecture.md and docs/guides/rag-walkthrough.md",
+        help="Also ingest the top-level README, EvalRAG.md and LEARN.md",
     )
     meta.add_argument(
         "--no-meta",

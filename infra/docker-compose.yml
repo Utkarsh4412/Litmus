@@ -211,7 +211,7 @@ services:
       # default TELEMETRY_ALLOWED_HOSTS; export still needs TELEMETRY_MODE=self_hosted.
       LANGFUSE_HOST: http://langfuse:3000
       # Inside the container, "localhost" is the container; host-gateway reaches the laptop.
-      OLLAMA_HOST: http://host.docker.internal:11434
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
       # Absolute paths: the graph used to be written to a container path that
       # was not the bind mount, so it vanished on every rebuild.
       GRAPH_DATA_DIR: /data/graph
@@ -243,6 +243,7 @@ services:
       - ../tools:/tools
       - ../config:/app/config:ro
       - ../data:/data
+      - ../results:/results:ro
       - ./logs:/app/logs
       # Bind-mounted from the host so downloaded models survive a rebuild, and so
       # they can be pre-downloaded outside the container (tools/download_models.py)
@@ -271,7 +272,13 @@ services:
       - ../frontend/postcss.config.js:/app/postcss.config.js
     ports: ["127.0.0.1:5173:5173"]
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173/api/health').then(response => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 
   # --- Monitoring profile: Prometheus + Grafana -------------------------------
   # `--profile monitoring` scrapes the backend's /metrics. Needs

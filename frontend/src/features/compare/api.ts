@@ -1,4 +1,4 @@
-import { post } from "../../lib/api/client";
+import { LONG_TIMEOUT_MS, post } from "../../lib/api/client";
 import { StrategyComparison, StrategyName } from "../answer/types";
 
 export interface CompareStrategiesResponse {
@@ -15,7 +15,7 @@ export interface CompareStrategiesRequest {
   golden?: { dataset: string; id: string };
 }
 
-/** POST /compare/strategies. Evaluation runs a judge call per strategy, so it takes longer. */
+/** Strategies run sequentially. Local CPU generation and optional judging can take minutes. */
 export function compareStrategies(req: CompareStrategiesRequest): Promise<CompareStrategiesResponse> {
-  return post<CompareStrategiesResponse>("/compare/strategies", req);
+  return post<CompareStrategiesResponse>("/compare/strategies", req, { timeoutMs: LONG_TIMEOUT_MS });
 }

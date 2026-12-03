@@ -262,7 +262,8 @@ async def test_graph_times_stages_and_prices_extraction_separately(settings):
         patch("litmus.strategies.graph.describe_subgraph", return_value="escrow -> day nine"),
         patch("litmus.retrieval.retrieve.dense_search", new=AsyncMock(return_value=chunks[:2])),
         patch("litmus.strategies.graph._fetch_chunks_by_id", new=AsyncMock(return_value=chunks[2:])),
-        patch("litmus.strategies.graph.rerank_async", new=AsyncMock(return_value=chunks[:2])),
+        patch("litmus.strategies.graph.rerank_scored_async",
+              new=AsyncMock(return_value=RerankOutcome.unscored(chunks[:2]))),
         patch.object(ap, "get_client", return_value=_fake_client(AsyncMock(side_effect=create))),
     ):
         result, err = await run_strategy_raw(QUESTION, strategy="graph")

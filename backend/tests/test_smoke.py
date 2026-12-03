@@ -103,7 +103,7 @@ class TestAuthEnforcement:
 
     @pytest.fixture
     def stub_expensive_handlers(self):
-        """Stub the handlers that would otherwise spend money or write files.
+        """Keep protected routes from running evaluations or opening Qdrant.
 
         These tests are about the auth dependency, which runs before the
         handler. Letting the real bodies run made /eval/run execute a full
@@ -123,6 +123,8 @@ class TestAuthEnforcement:
                 new=AsyncMock(return_value={"n": 0, "aggregate": None}),
             ),
             patch("litmus.generation.generate.store_count", new=AsyncMock(return_value=0)),
+            patch("litmus.api.ingest.store_count", new=AsyncMock(return_value=0)),
+            patch("litmus.api.graph.readable_doc_ids", new=AsyncMock(return_value=set())),
             patch("litmus.api.graph.graph_store", graph_stub),
         ):
             yield

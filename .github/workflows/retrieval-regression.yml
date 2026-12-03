@@ -1,0 +1,52 @@
+name: Wide retrieval regression
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/retrieval-regression.yml'
+      - 'backend/**'
+      - 'tools/**'
+      - 'Makefile'
+      - 'results/hotpotqa-wide-retrieval-local-wide-1024.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wide-retrieval-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  paired-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      HF_HOME: ${{ github.workspace }}/.benchmark-cache/hf
+      OMP_NUM_THREADS: '6'
+      MKL_NUM_THREADS: '6'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: |
+            backend/pyproject.toml
+            tools/benchmark-requirements.txt
+      - name: Install CPU dependencies
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -e 'backend[dev]' -r tools/benchmark-requirements.txt
+      - name: Measure all eight lanes on the pinned corpus
+        run: python tools/benchmark.py --provider local --retrieval-only --wide --run-id ci-wide
+      - name: Compare paired observations against the stored baseline
+        run: make benchmark-regression
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wide-retrieval-regression
+          path: |
+            results/hotpotqa-wide-retrieval-local-ci-wide.*
+            results/hotpotqa-wide-regression.json

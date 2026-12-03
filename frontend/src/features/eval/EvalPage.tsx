@@ -1,24 +1,24 @@
 /**
- * The Evaluation page: every recorded evaluation run in one place, as two tabs.
- * Overview compares the latest run of each configuration; Runs launches a run
- * and lists the history with per-run regression reports. The active tab lives
- * in the URL (`?tab=overview|runs`) so it can be linked and survives a reload.
+ * Live evaluation history and published benchmark artifacts have distinct tabs.
+ * The active tab can be linked and survives a reload.
  */
 import { Suspense, lazy, useRef, type KeyboardEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import LoadingSpinner from "../../design-system/LoadingSpinner";
 import { useI18n, type MessageKey } from "../../lib/i18n";
+import BenchmarkResults from "./BenchmarkResults";
 import EvalRuns from "./EvalRuns";
 
 // Loaded on demand: the Overview is the only view that ships the charting library.
 const EvalOverview = lazy(() => import("./EvalOverview"));
 
-const EVAL_TABS = ["overview", "runs"] as const;
+const EVAL_TABS = ["overview", "runs", "results"] as const;
 type EvalTab = (typeof EVAL_TABS)[number];
 
 const TAB_LABEL: Record<EvalTab, MessageKey> = {
   overview: "eval.tab.overview",
   runs: "eval.tab.runs",
+  results: "eval.tab.results",
 };
 
 /** The tab named in the URL, defaulting to the Overview for a missing or unknown value. */
@@ -30,7 +30,9 @@ export default function EvalPage() {
   const { t } = useI18n();
   const [params, setParams] = useSearchParams();
   const active = tabFromParam(params.get("tab"));
-  const tabRefs = useRef<Record<EvalTab, HTMLButtonElement | null>>({ overview: null, runs: null });
+  const tabRefs = useRef<Record<EvalTab, HTMLButtonElement | null>>({
+    overview: null, runs: null, results: null,
+  });
 
   const select = (tab: EvalTab, focus = false) => {
     setParams(
@@ -98,8 +100,10 @@ export default function EvalPage() {
           <Suspense fallback={<LoadingSpinner />}>
             <EvalOverview />
           </Suspense>
-        ) : (
+        ) : active === "runs" ? (
           <EvalRuns />
+        ) : (
+          <BenchmarkResults />
         )}
       </div>
     </div>

@@ -1,0 +1,110 @@
+{
+  "git_commit": "ed1877524eb38dbc5865318c8776270bd97ef58c",
+  "original_git_commit": "7472b93b5e21f165370cc86aef5173deeea960a8",
+  "dataset_version": "hotpotqa-v1-distractor-validation@1908d6afbbead072334abe2965f91bd2709910ab",
+  "seed": 1729,
+  "date": "2026-11-26T15:59:53.676252+00:00",
+  "models": {
+    "judge": "qwen3:0.6b",
+    "digest": "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+    "ollama": "0.40.18"
+  },
+  "configuration": {
+    "temperature": 0.2,
+    "max_output": 48,
+    "tensor_vram_bytes": 928304332,
+    "original_checkpoint": "hotpotqa-quick-local-quick-v2.sqlite3"
+  },
+  "rows": [
+    {
+      "query_id": "5ac2ca84554299218029db55",
+      "lane": "agentic-scripted",
+      "saved_correct": false,
+      "citations": 2,
+      "saved_support": false,
+      "v1": {
+        "correct": false,
+        "supported": false
+      },
+      "v2": {
+        "correct": true,
+        "supported": false
+      },
+      "v1_without_citations": {
+        "correct": false,
+        "supported": false
+      },
+      "saved_reference_and_candidate_identical": true,
+      "saved_judge_ledger_state": "succeeded",
+      "all_replayed_fields_parsed_as_booleans": true
+    },
+    {
+      "query_id": "5ae3fd595542995dadf24292",
+      "lane": "agentic-scripted",
+      "saved_correct": false,
+      "citations": 2,
+      "saved_support": false,
+      "v1": {
+        "correct": false,
+        "supported": false
+      },
+      "v2": {
+        "correct": true,
+        "supported": false
+      },
+      "v1_without_citations": {
+        "correct": true,
+        "supported": true
+      },
+      "saved_reference_and_candidate_identical": true,
+      "saved_judge_ledger_state": "succeeded",
+      "all_replayed_fields_parsed_as_booleans": true
+    },
+    {
+      "query_id": "5ae3fd595542995dadf24292",
+      "lane": "graph-title-reranker",
+      "saved_correct": false,
+      "citations": 2,
+      "saved_support": false,
+      "v1": {
+        "correct": false,
+        "supported": false
+      },
+      "v2": {
+        "correct": true,
+        "supported": false
+      },
+      "v1_without_citations": {
+        "correct": true,
+        "supported": true
+      },
+      "saved_reference_and_candidate_identical": true,
+      "saved_judge_ledger_state": "succeeded",
+      "all_replayed_fields_parsed_as_booleans": true
+    },
+    {
+      "query_id": "5ae3fd595542995dadf24292",
+      "lane": "hybrid-reranker",
+      "saved_correct": false,
+      "citations": 2,
+      "saved_support": false,
+      "v1": {
+        "correct": false,
+        "supported": false
+      },
+      "v2": {
+        "correct": true,
+        "supported": false
+      },
+      "v1_without_citations": {
+        "correct": true,
+        "supported": true
+      },
+      "saved_reference_and_candidate_identical": true,
+      "saved_judge_ledger_state": "succeeded",
+      "all_replayed_fields_parsed_as_booleans": true
+    }
+  ],
+  "failures": 0,
+  "excluded": 0
+}

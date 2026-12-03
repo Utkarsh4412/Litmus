@@ -165,6 +165,7 @@ describe("Evaluation tabs", () => {
   beforeEach(() => {
     routes["/eval/runs"] = [];
     routes["/eval/golden"] = ["golden_v1", "golden_v3"];
+    routes["/eval/benchmark-results"] = { results: [], invalid_files: 0 };
   });
 
   it("uses the ARIA tabs pattern with the Overview selected by default", async () => {
@@ -200,10 +201,12 @@ describe("Evaluation tabs", () => {
     expect(location.search).toBe("?tab=runs");
     expect(document.activeElement).toBe(tab("Runs"));
     await key(tab("Runs"), "ArrowRight");
+    expect(location.search).toBe("?tab=results");
+    await key(tab("Benchmark results"), "ArrowRight");
     expect(location.search).toBe("?tab=overview");
     await key(tab("Overview"), "End");
-    expect(location.search).toBe("?tab=runs");
-    await key(tab("Runs"), "Home");
+    expect(location.search).toBe("?tab=results");
+    await key(tab("Benchmark results"), "Home");
     expect(location.search).toBe("?tab=overview");
     expect(document.activeElement).toBe(tab("Overview"));
   });
@@ -211,6 +214,13 @@ describe("Evaluation tabs", () => {
   it("falls back to the Overview for an unknown tab", async () => {
     await renderAt("/eval?tab=nope");
     expect(tab("Overview").getAttribute("aria-selected")).toBe("true");
+  });
+
+  it("shows the benchmark empty state even when evaluation history has runs", async () => {
+    routes["/eval/runs"] = [{ id: "history", dataset: "golden_v3", strategy: "graph" }];
+    await renderAt("/eval?tab=results");
+    await until(() => text().includes("No benchmark results in /results yet."));
+    expect(text()).not.toContain("golden_v3");
   });
 });
 

@@ -40,6 +40,7 @@ Thumbs.db
 
 # Runtime data (generated locally)
 .hf_cache/
+.benchmark-cache/
 data/eval_runs/
 data/human_ratings/
 data/graph/

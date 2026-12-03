@@ -37,7 +37,9 @@ for a in "$@"; do
   esac
 done
 
-CLI=tools
+# The CLI folder is scripts/ until phase P2 and tools/ afterwards; it is mounted
+# at the same name inside the backend container.
+if [ -f "$ROOT/scripts/ingest.py" ]; then CLI=scripts; else CLI=tools; fi
 
 RES=()     # one line per check: ID|STATUS|detail
 DETAIL=()  # free-form evidence lines
@@ -96,7 +98,7 @@ case "$ROOT" in
   /mnt/*) note C04 WARN "repo is on the Windows drive ($ROOT): npm and file watching will be slow; move it to ~/litmus" ;;
   *) note C04 PASS "repo at $ROOT (Linux filesystem, $ROOT_FS)" ;;
 esac
-if grep -rIl $'\r' --include='*.sh' "$ROOT/infra" "$ROOT/tools" 2>/dev/null | grep -q .; then
+if grep -rIl $'\r' --include='*.sh' "$ROOT/infra" "$ROOT/tools" "$ROOT/scripts" 2>/dev/null | grep -q .; then
   note C04b FAIL "CRLF line endings found in a .sh file (re-clone, or run: git add --renormalize .)"
 fi
 

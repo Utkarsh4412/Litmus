@@ -219,7 +219,8 @@ class TestGraphTokens:
             patch("litmus.strategies.graph.neighbors", return_value=(set(), set())),
             patch("litmus.retrieval.retrieve.dense_search", new=AsyncMock(return_value=chunks)),
             patch("litmus.strategies.graph._fetch_chunks_by_id", new=AsyncMock(return_value=[])),
-            patch("litmus.strategies.graph.rerank_async", new=AsyncMock(return_value=chunks)),
+            patch("litmus.strategies.graph.rerank_scored_async",
+                  new=AsyncMock(return_value=RerankOutcome.unscored(chunks))),
             patch("litmus.strategies.graph.describe_subgraph", return_value="G"),
             patch(
                 "litmus.strategies.graph.generate_structured",

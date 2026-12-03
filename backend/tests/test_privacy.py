@@ -371,7 +371,7 @@ class TestErasureAuth:
 
 @pytest.mark.asyncio
 class TestErasureRegistry:
-    async def test_custom_targets_get_the_resolved_request(self):
+    async def test_custom_targets_get_the_resolved_request(self, usage_db):
         seen = []
 
         async def audit(request):

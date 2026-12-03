@@ -1,6 +1,6 @@
 /**
  * The cost shown next to an answer is the backend's per-model estimate
- * (backend/src/litmus/observability/data/model_pricing.toml). The component never prices tokens itself.
+ * (config/model_pricing.toml). The component never prices tokens itself.
  */
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";

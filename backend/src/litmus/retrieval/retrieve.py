@@ -30,7 +30,7 @@ from litmus.observability.logs import get_structured_logger
 from litmus.observability.timing import record as record_stage
 from litmus.observability.tracing import instrument, span
 from litmus.retrieval.embed import embed_query_async
-from litmus.retrieval.fusion import FusedCandidate, reciprocal_rank_fusion
+from litmus.retrieval.fusion import FusedCandidate, reciprocal_rank_fusion, round_robin_fusion
 from litmus.retrieval.query import preprocess_query
 from litmus.retrieval.rerank import RerankOutcome, rerank_scored_async
 from litmus.retrieval.sparse import sparse_search
@@ -176,6 +176,7 @@ async def hybrid_search(
     dense_k: int | None = None,
     sparse_k: int | None = None,
     rrf_k: int | None = None,
+    fusion: Literal["rrf", "round-robin"] = "rrf",
 ) -> RetrievalResult:
     """Retrieve the context for ``query``: preprocess, retrieve, fuse, rerank.
 
@@ -192,6 +193,7 @@ async def hybrid_search(
         dense_k: Dense candidates. Defaults to DENSE_TOP_K.
         sparse_k: BM25 candidates. Defaults to BM25_TOP_K.
         rrf_k: RRF constant. Defaults to RRF_K.
+        fusion: Ranking merge. The benchmark can interleave ranks as an ablation.
 
     Returns:
         A :class:`RetrievalResult`.
@@ -283,8 +285,11 @@ async def hybrid_search(
             rankings["dense"] = dense
         if mode != "dense":
             rankings["sparse"] = sparse
-        fused = reciprocal_rank_fusion(rankings, k=rrf_k)
-        _set_meta(s, rrf_k=rrf_k, dense=len(dense), sparse=len(sparse), fused=len(fused))
+        fused = (
+            round_robin_fusion(dense, sparse)
+            if fusion == "round-robin" else reciprocal_rank_fusion(rankings, k=rrf_k)
+        )
+        _set_meta(s, method=fusion, rrf_k=rrf_k, dense=len(dense), sparse=len(sparse), fused=len(fused))
     latency.fusion = _ms(t0)
     counts.fused = len(fused)
     # The request's stage timer: dense and sparse overlap, so their wall time

@@ -84,7 +84,7 @@ def test_missing_or_invalid_file_yields_no_costs(tmp_path, settings):
 
 
 def test_default_lookup_is_the_packaged_file():
-    # One price table, shipped inside the package.
+    # D-07: one price table, shipped inside the package.
     path = pricing.pricing_path()
     assert path == pricing.PACKAGED_PRICING_PATH
     assert path.is_file() and path.parent.name == "data"

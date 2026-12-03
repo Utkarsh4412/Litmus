@@ -117,8 +117,7 @@ class Strategy(ABC):
     """
 
     name: str = "base"
-    # Generation provider. Only the classic strategy honours it; graph and
-    # agentic need Anthropic features and always run there.
+    # The orchestrator chooses the provider. Direct strategy callers default to Anthropic.
     provider: str = "anthropic"
 
     @abstractmethod

@@ -60,7 +60,7 @@ invoice → penalty notice. The matching evaluation set is
 
 Keep this corpus out of the default `litmus_chunks` collection so it does not skew
 evaluations on `data/docs`. `tools/ingest.py` takes `--path`. Pass `--no-meta` so
-that the repository's `README.md`, `docs/architecture.md` and `docs/guides/rag-walkthrough.md` are not ingested
+that the repository's `README.md`, `EvalRAG.md` and `LEARN.md` are not ingested
 alongside the corpus. The collection name comes from the `QDRANT_COLLECTION` setting.
 
 ```bash

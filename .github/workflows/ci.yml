@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "harden/benchmarks*"]
   pull_request:
 
 # Least privilege: no job here writes to the repository or the registry.
@@ -37,6 +37,7 @@ jobs:
           # CPU-only torch: the default wheel pulls ~2GB of CUDA runtime.
           pip install --index-url https://download.pytorch.org/whl/cpu torch
           pip install -e ".[dev,openai]"
+          pip install -r ../tools/benchmark-requirements.txt
 
       - name: Lint
         run: ruff check src tests ../tools
@@ -45,7 +46,7 @@ jobs:
         run: mypy src/litmus
 
       - name: Type check scripts
-        # The tools import `litmus`, so run from backend/ with it on the path.
+        # Tools import litmus from backend/src.
         run: MYPYPATH=src mypy ../tools
 
       - name: Import the app without any configuration
@@ -58,9 +59,18 @@ jobs:
         run: python ../tools/check_wheel.py
 
       - name: Tests
+        env:
+          HF_HUB_OFFLINE: "1"
+          TRANSFORMERS_OFFLINE: "1"
         # Coverage floor: the measured total (95.3% when set), rounded down to
         # the nearest 5. Raise it as coverage grows; never lower it to pass.
-        run: pytest -q --cov=litmus --cov-report=term-missing --cov-fail-under=90
+        run: pytest -q --timeout=60 --cov=litmus --cov-report=term-missing --cov-fail-under=90
+
+      - name: Validate bundled evaluation datasets
+        run: python ../tools/run_eval.py --dry-run --all-datasets
+
+      - name: Benchmark checkpoint and cost guardrails
+        run: pytest -q --timeout=60 ../tools/benchmarking/test_guardrails.py
 
       - name: Dependency audit
         # Reports known vulnerabilities in the installed environment. Not a gate
@@ -110,12 +120,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate docker-compose.yml
+        env:
+          POSTGRES_PASSWORD: ci-config-only
         run: |
-          export POSTGRES_PASSWORD=compose-validation-only
-          docker compose --env-file .env.example -f infra/docker-compose.yml config --quiet
-          docker compose --env-file .env.example -f infra/docker-compose.yml --profile tracing config --quiet
-          docker compose --env-file .env.example -f infra/docker-compose.yml --profile monitoring config --quiet
-          docker compose --env-file .env.example -f infra/docker-compose.yml --profile tracing --profile monitoring config --quiet
+          cp .env.example .env
+          docker compose --env-file .env -f infra/docker-compose.yml config --quiet
+          docker compose --env-file .env -f infra/docker-compose.yml --profile tracing --profile monitoring config --quiet
+          docker compose --env-file .env -f infra/docker-compose.yml -f infra/docker-compose.demo.yml config --quiet
 
   docker:
     name: Docker images (build only)

@@ -50,7 +50,7 @@ Run the PowerShell scripts with `powershell -ExecutionPolicy Bypass -File <path>
 - **`docker: command not found` or the daemon is unreachable in Ubuntu:** start Docker Desktop and enable WSL Integration for the distro.
 - **Backend killed or restarting:** check `docker compose --env-file .env -f infra/docker-compose.yml logs backend`; look for `Killed` or exit code 137, then raise `memory` in `.wslconfig` (or close other apps) and run `wsl --shutdown`.
 - **Backend refuses to start and names a missing key:** `GENERATOR_PROVIDER` is `anthropic` or `openai` without its key. Set it to `local` for the first run.
-- **First start is slow:** the two Hugging Face models (about 1 GB) download on first use. `python /tools/download_models.py` inside the backend container fetches them in advance.
+- **First start is slow:** the two Hugging Face models (about 1 GB) download on first use. `python /scripts/download_models.py` inside the backend container fetches them in advance.
 - **CRLF errors in shell scripts:** the repo forces LF for `*.sh`; re-clone inside Ubuntu rather than copying files from Windows.
 
 
@@ -62,4 +62,4 @@ For a local PowerShell dev server, run `$env:VITE_POLL='1'; npm run dev` from `f
 
 ### Frontend fonts and content security policy
 
-The frontend serves Instrument Sans, Newsreader and JetBrains Mono from its own built assets (Fontsource, OFL-1.1), with system fallback stacks and `font-display: swap`. Keep `font-src 'self'` and `style-src 'self'` in a deployment CSP; Google Fonts origins are no longer required. This does not change any other application CSP requirements. The initial theme follows the OS preference until the document has an explicit `data-theme="dark"` or `data-theme="light"`; `data-effects="off"` forces solid glass surfaces. Theme and motion preferences are available in the persistent appearance controls.
+The frontend serves Instrument Sans, Newsreader and JetBrains Mono from its own built assets (Fontsource, OFL-1.1), with system fallback stacks and `font-display: swap`. Keep `font-src 'self'` and `style-src 'self'` in a deployment CSP; Google Fonts origins are no longer required. This does not change any other application CSP requirements. The initial theme follows the OS preference until the document has an explicit `data-theme="dark"` or `data-theme="light"`; `data-effects="off"` forces solid glass surfaces. P6a supplies the foundation; the persistent user controls belong to the later shell phase.

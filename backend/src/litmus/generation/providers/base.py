@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Awaitable, Callable
+from functools import partial
 
 from litmus.observability.tracing import instrument
 from litmus.observability.tracing.spans import span
@@ -29,6 +31,7 @@ async def generate_with_usage(
     max_tokens: int = 1024,
     system: str | None = None,
     temperature: float | None = None,
+    response_format: dict | None = None,
 ) -> dict:
     """Generate with the selected provider and report token usage.
 
@@ -46,15 +49,18 @@ async def generate_with_usage(
     Raises:
         ProviderError: For an unknown provider or a failed call.
     """
+    fn: Callable[..., Awaitable[dict]]
     if provider == "local":
-        from litmus.generation.providers.local import generate_with_usage as fn
+        from litmus.generation.providers.local import generate_with_usage as generate_local
+
+        fn = partial(generate_local, response_format=response_format)
     elif provider == "anthropic":
         # Traced and metered call by call inside the Anthropic provider.
         from litmus.generation.providers.anthropic_provider import (
-            generate_with_usage as fn,
+            generate_with_usage as generate_anthropic,
         )
 
-        return await fn(
+        return await generate_anthropic(
             model=model,
             prompt=prompt,
             max_tokens=max_tokens,
@@ -63,8 +69,10 @@ async def generate_with_usage(
         )
     elif provider == "openai":
         from litmus.generation.providers.openai_provider import (
-            generate_with_usage as fn,
+            generate_with_usage as generate_openai,
         )
+
+        fn = generate_openai
     else:
         raise ProviderError(f"unknown generator provider: {provider!r}")
     # The other providers get the same generation span and token/cost metrics
@@ -103,9 +111,8 @@ async def generate_structured(
     """Ask the selected provider for a structured answer shaped like `tool`.
 
     Anthropic receives `tool` as a real tool definition and returns its input.
-    The other providers have no tool-use path here, so they get the schema as
-    an instruction to reply with a single JSON object, and the caller parses
-    ``text`` (``structured`` is None).
+    Ollama uses constrained JSON output. OpenAI-compatible providers get the
+    schema in the instruction. In both cases the caller parses the text.
 
     Returns:
         Dict with ``structured`` (dict or None), ``text``, ``input_tokens`` and
@@ -132,5 +139,6 @@ async def generate_structured(
         prompt=prompt,
         max_tokens=max_tokens,
         system=f"{system}\n\n{json_instruction}" if system else json_instruction,
+        response_format=tool["input_schema"] if provider == "local" else None,
     )
     return {**out, "structured": None}

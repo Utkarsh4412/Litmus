@@ -1,6 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, Path
 from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import FileResponse
 
+from litmus.config import settings
+from litmus.evaluation.benchmark_results import BenchmarkResults, read_benchmarks
 from litmus.evaluation.human_ratings import load_all as load_ratings
 from litmus.evaluation.human_ratings import save as save_rating
 from litmus.evaluation.metrics import GOLDEN_DIR, load_dataset, run_evaluation
@@ -22,6 +25,26 @@ from litmus.governance.auth import (
 from litmus.schemas import EvalRunRequest, HumanRating, HumanRatingRequest
 
 router = APIRouter(dependencies=[Depends(require_principal)])
+
+
+@router.get("/benchmark-results", summary="List published benchmark results")
+def benchmark_results() -> BenchmarkResults:
+    """Read only result artifacts, separate from evaluation run history."""
+    return read_benchmarks(settings.data_path.parent / "results")
+
+
+@router.get("/benchmark-results/artifacts/{filename}", summary="Read a published benchmark artifact")
+def benchmark_artifact(filename: str) -> FileResponse:
+    directory = settings.data_path.parent / "results"
+    for published in read_benchmarks(directory).results:
+        if filename in published.artifacts:
+            path = directory / filename
+            media_type = {
+                ".json": "application/json", ".md": "text/markdown", ".png": "image/png",
+            }[path.suffix]
+            return FileResponse(path, media_type=media_type,
+                                headers={"X-Content-Type-Options": "nosniff"})
+    raise HTTPException(status_code=404, detail="Benchmark artifact not found")
 
 
 @router.post(

@@ -11,6 +11,7 @@ import re
 
 from litmus.config import settings
 from litmus.generation.providers.anthropic_provider import generate_with_usage
+from litmus.generation.providers.base import generate_with_usage as generate_for_provider
 from litmus.strategies.graph_store import Triple
 
 _SYSTEM = (
@@ -36,6 +37,28 @@ _JSON_BLOCK = re.compile(r"\[\s*{.*}\s*]", re.DOTALL)
 
 
 _TRIPLE_KEYS = ("subject", "predicate", "object")
+_TRIPLE_FORMAT = {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {key: {"type": "string"} for key in _TRIPLE_KEYS},
+        "required": list(_TRIPLE_KEYS),
+    },
+}
+_ENTITY_FORMAT = {"type": "array", "items": {"type": "string"}}
+
+
+async def _extract(
+    *, prompt: str, system: str, max_tokens: int, local_model: str | None, shape: dict
+) -> dict:
+    if local_model:
+        return await generate_for_provider(
+            "local", model=local_model, prompt=prompt, system=system,
+            max_tokens=max_tokens, temperature=0, response_format=shape,
+        )
+    return await generate_with_usage(
+        model=settings.graph_extraction_model, prompt=prompt, system=system, max_tokens=max_tokens
+    )
 
 
 def _parse_triples(raw: str) -> list[dict]:
@@ -82,11 +105,12 @@ async def extract_triples(
     max_triples: int = 8,
 ) -> list[Triple]:
     user = _USER_TEMPLATE.format(text=text[:3500], max_triples=max_triples)
-    out = await generate_with_usage(
-        model=settings.graph_extraction_model,
+    out = await _extract(
         prompt=user,
         system=_SYSTEM,
         max_tokens=600,
+        local_model=settings.ollama_model if settings.generator_provider == "local" else None,
+        shape=_TRIPLE_FORMAT,
     )
     triples = _parse_triples(out["text"])
     return [
@@ -112,15 +136,16 @@ class QuestionEntities(list[str]):
     output_tokens: int = 0
 
 
-async def extract_question_entities(question: str) -> QuestionEntities:
+async def extract_question_entities(
+    question: str, *, local_model: str | None = None
+) -> QuestionEntities:
     """Pull out candidate entities from a question- what to walk the graph from.
 
     Returns:
         The entities, carrying ``input_tokens`` / ``output_tokens`` for the
         extraction call even when nothing could be parsed.
     """
-    out = await generate_with_usage(
-        model=settings.graph_extraction_model,
+    out = await _extract(
         prompt=(
             f'List the key noun-phrase entities in this question as a JSON array of strings. '
             "If the question is not in English, also list each entity's English form, "
@@ -129,6 +154,8 @@ async def extract_question_entities(question: str) -> QuestionEntities:
         ),
         system="You return only valid JSON.",
         max_tokens=200,
+        local_model=local_model,
+        shape=_ENTITY_FORMAT,
     )
     result = QuestionEntities()
     result.input_tokens = int(out.get("input_tokens", 0) or 0)

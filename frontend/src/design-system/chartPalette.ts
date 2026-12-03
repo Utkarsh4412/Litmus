@@ -4,7 +4,8 @@
  * Categorical slots from the reference palette's dark column, in fixed order.
  * Validated by tools/validate_palette.mjs against --plot-well:
  * Thresholds: marks >= 3:1; normal ΔE >= 15; CVD ΔE >= 8.
- * Strategy colour checks cover all pairs; latency colour checks cover adjacent pairs.
+ * Strategies check all pairs; latency checks adjacent pairs. See the decision log
+ * for the reference palette's tritan conflict and actual gate evidence.
  * Colour follows the entity, never its rank: a strategy keeps its hue whatever
  * is filtered. Text never wears these colours; a swatch beside it does.
  */

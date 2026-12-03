@@ -29,6 +29,9 @@ Use cases:
 """
 from __future__ import annotations
 
+import time
+from functools import partial
+
 from litmus.config import settings
 from litmus.generation.grounding import (
     SUBMIT_ANSWER_TOOL,
@@ -41,11 +44,12 @@ from litmus.generation.grounding import (
 )
 from litmus.generation.prompts import render_prompt
 from litmus.generation.providers.anthropic_provider import generate_structured
+from litmus.generation.providers.base import generate_structured as generate_for_provider
 from litmus.governance.access import AccessScope
 from litmus.observability.logs import get_structured_logger
 from litmus.observability.timing import stage
 from litmus.platform.i18n import localized
-from litmus.retrieval.rerank import rerank_async
+from litmus.retrieval.rerank import rerank_scored_async
 from litmus.retrieval.retrieve import hybrid_search
 from litmus.retrieval.store import fetch_chunks, readable_doc_ids
 from litmus.schemas import Chunk, Source
@@ -213,7 +217,8 @@ class GraphRAG(Strategy):
         # Entity extraction is query analysis for the graph walk, so its time
         # counts toward retrieval; its tokens and cost count like any model call.
         with stage("retrieval", span_name="graph.entity_extraction") as s:
-            extracted = await extract_question_entities(question)
+            extraction_options = {"local_model": model} if self.provider == "local" else {}
+            extracted = await extract_question_entities(question, **extraction_options)
             if s is not None:
                 s.metadata["entities"] = len(extracted)
         # Entity extraction is a model call too; its tokens belong in the totals.
@@ -304,8 +309,19 @@ class GraphRAG(Strategy):
             },
         )
 
+        rerank_started = time.perf_counter()
         with stage("rerank"):
-            ranked = await rerank_async(question, all_chunks, top_k=top_k)
+            reranked = await rerank_scored_async(question, all_chunks, top_k=top_k)
+        rerank_ms = (time.perf_counter() - rerank_started) * 1000
+        ranked = reranked.chunks
+        diagnostics = retrieval.diagnostics_for(ranked)
+        diagnostics.reranker = reranked.reranker
+        diagnostics.counts.reranked = len(ranked)
+        diagnostics.latency_ms = diagnostics.latency_ms.model_copy(update={"rerank": rerank_ms})
+        diagnostics.chunks = [
+            chunk.model_copy(update={"rerank_score": score})
+            for chunk, score in zip(diagnostics.chunks, reranked.scores, strict=True)
+        ]
         logger.debug(
             "Reranking completed",
             extra_fields={
@@ -314,7 +330,7 @@ class GraphRAG(Strategy):
                 "requested_top_k": top_k,
             },
         )
-        trace.append({"step": "rerank", "kept": len(ranked)})
+        trace.append({"step": "rerank", "kept": len(ranked), "reranker": reranked.reranker})
 
         if not ranked:
             logger.warning(
@@ -375,11 +391,15 @@ class GraphRAG(Strategy):
         )
 
         with stage("generation"):
-            out = await generate_structured(
+            generate_answer = (
+                partial(generate_for_provider, "local")
+                if self.provider == "local" else generate_structured
+            )
+            out = await generate_answer(
                 model=model,
                 prompt=user_msg,
                 tool=SUBMIT_ANSWER_TOOL,
-                system=grounded_system("anthropic"),
+                system=grounded_system(self.provider),
                 max_tokens=settings.max_answer_tokens,
             )
         with stage("citation_validation", span_name="citation_validation") as s:
@@ -428,7 +448,7 @@ class GraphRAG(Strategy):
                 "retrieved_ids": [c.id for c in ranked],
                 "retrieved_docs": [c.metadata.get("filename") for c in ranked],
                 "context_text": augmented_ctx,
-                "retrieval": retrieval.diagnostics_for(ranked).model_dump(),
+                "retrieval": diagnostics.model_dump(),
                 **grounding_extra(grounded, raw, cited),
             },
         )

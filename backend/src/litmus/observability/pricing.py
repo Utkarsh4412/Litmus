@@ -1,7 +1,7 @@
 """Per-model prices and request cost estimates.
 
 Prices live in one checked-in TOML file, ``litmus/observability/data/model_pricing.toml``, shipped
-as package data, in US dollars per million input and output tokens.
+as package data (decision D-07), in US dollars per million input and output tokens.
 
 The file is looked up in this order (see :func:`pricing_path`):
 
@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 
 TOKENS_PER_UNIT = 1_000_000
 PRICING_FILENAME = "model_pricing.toml"
-# The price table shipped as package data: the single source of truth.
+# The price table shipped as package data: the single source of truth (D-07).
 PACKAGED_PRICING_PATH = Path(__file__).resolve().parent / "data" / PRICING_FILENAME
 
 

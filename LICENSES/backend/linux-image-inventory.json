@@ -1,0 +1,2304 @@
+{
+  "debian_packages": [
+    {
+      "image_copyright_file": "/usr/share/doc/adduser/copyright",
+      "name": "adduser",
+      "version": "3.152"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/apt/copyright",
+      "name": "apt",
+      "version": "3.0.4"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/base-files/copyright",
+      "name": "base-files",
+      "version": "13.8+deb13u8"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/base-passwd/copyright",
+      "name": "base-passwd",
+      "version": "3.6.7"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/bash/copyright",
+      "name": "bash",
+      "version": "5.2.37-2+b10"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/bsdutils/copyright",
+      "name": "bsdutils",
+      "version": "1:2.41.5-0+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/ca-certificates/copyright",
+      "name": "ca-certificates",
+      "version": "20250419+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/coreutils/copyright",
+      "name": "coreutils",
+      "version": "9.7-3"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/curl/copyright",
+      "name": "curl",
+      "version": "8.14.1-2+deb13u7"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/dash/copyright",
+      "name": "dash",
+      "version": "0.5.12-12"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/debconf/copyright",
+      "name": "debconf",
+      "version": "1.5.91"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/debian-archive-keyring/copyright",
+      "name": "debian-archive-keyring",
+      "version": "2025.1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/debianutils/copyright",
+      "name": "debianutils",
+      "version": "5.23.2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/diffutils/copyright",
+      "name": "diffutils",
+      "version": "1:3.10-4"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/dirmngr/copyright",
+      "name": "dirmngr",
+      "version": "2.4.7-21+deb13u1+b5"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/dpkg/copyright",
+      "name": "dpkg",
+      "version": "1.22.22"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/findutils/copyright",
+      "name": "findutils",
+      "version": "4.10.0-3"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/fontconfig/copyright",
+      "name": "fontconfig",
+      "version": "2.15.0-2.3"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/fontconfig-config/copyright",
+      "name": "fontconfig-config",
+      "version": "2.15.0-2.3"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/fonts-dejavu-core/copyright",
+      "name": "fonts-dejavu-core",
+      "version": "2.37-8"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/fonts-dejavu-mono/copyright",
+      "name": "fonts-dejavu-mono",
+      "version": "2.37-8"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/gcc-14-base/copyright",
+      "name": "gcc-14-base:amd64",
+      "version": "14.2.0-19"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/gnupg/copyright",
+      "name": "gnupg",
+      "version": "2.4.7-21+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/gnupg-l10n/copyright",
+      "name": "gnupg-l10n",
+      "version": "2.4.7-21+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/gpg/copyright",
+      "name": "gpg",
+      "version": "2.4.7-21+deb13u1+b5"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/gpg-agent/copyright",
+      "name": "gpg-agent",
+      "version": "2.4.7-21+deb13u1+b5"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/gpgconf/copyright",
+      "name": "gpgconf",
+      "version": "2.4.7-21+deb13u1+b5"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/gpgsm/copyright",
+      "name": "gpgsm",
+      "version": "2.4.7-21+deb13u1+b5"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/grep/copyright",
+      "name": "grep",
+      "version": "3.11-4"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/gzip/copyright",
+      "name": "gzip",
+      "version": "1.13-1+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/hostname/copyright",
+      "name": "hostname",
+      "version": "3.25"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/init-system-helpers/copyright",
+      "name": "init-system-helpers",
+      "version": "1.69~deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libacl1/copyright",
+      "name": "libacl1:amd64",
+      "version": "2.3.2-2+b1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libapt-pkg7.0/copyright",
+      "name": "libapt-pkg7.0:amd64",
+      "version": "3.0.4"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libarchive13t64/copyright",
+      "name": "libarchive13t64:amd64",
+      "version": "3.7.4-4+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libassuan9/copyright",
+      "name": "libassuan9:amd64",
+      "version": "3.0.2-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libatomic1/copyright",
+      "name": "libatomic1:amd64",
+      "version": "14.2.0-19"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libattr1/copyright",
+      "name": "libattr1:amd64",
+      "version": "1:2.5.2-3"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libaudit-common/copyright",
+      "name": "libaudit-common",
+      "version": "1:4.0.2-2+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libaudit1/copyright",
+      "name": "libaudit1:amd64",
+      "version": "1:4.0.2-2+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libblkid1/copyright",
+      "name": "libblkid1:amd64",
+      "version": "2.41.5-0+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libbrotli1/copyright",
+      "name": "libbrotli1:amd64",
+      "version": "1.1.0-2+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libbsd0/copyright",
+      "name": "libbsd0:amd64",
+      "version": "0.12.2-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libbz2-1.0/copyright",
+      "name": "libbz2-1.0:amd64",
+      "version": "1.0.8-6"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libc-bin/copyright",
+      "name": "libc-bin",
+      "version": "2.41-12+deb13u5"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libc6/copyright",
+      "name": "libc6:amd64",
+      "version": "2.41-12+deb13u5"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libcairo2/copyright",
+      "name": "libcairo2:amd64",
+      "version": "1.18.4-1+b1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libcap-ng0/copyright",
+      "name": "libcap-ng0:amd64",
+      "version": "0.8.5-4+b1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libcap2/copyright",
+      "name": "libcap2:amd64",
+      "version": "1:2.75-10+deb13u1+b3"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libcom-err2/copyright",
+      "name": "libcom-err2:amd64",
+      "version": "1.47.2-3+b12"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libcrypt1/copyright",
+      "name": "libcrypt1:amd64",
+      "version": "1:4.4.38-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libcurl3t64-gnutls/copyright",
+      "name": "libcurl3t64-gnutls:amd64",
+      "version": "8.14.1-2+deb13u7"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libcurl4t64/copyright",
+      "name": "libcurl4t64:amd64",
+      "version": "8.14.1-2+deb13u7"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libdatrie1/copyright",
+      "name": "libdatrie1:amd64",
+      "version": "0.2.13-3+b1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libdb5.3t64/copyright",
+      "name": "libdb5.3t64:amd64",
+      "version": "5.3.28+dfsg2-9"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libdebconfclient0/copyright",
+      "name": "libdebconfclient0:amd64",
+      "version": "0.280"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libdeflate0/copyright",
+      "name": "libdeflate0:amd64",
+      "version": "1.23-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libexpat1/copyright",
+      "name": "libexpat1:amd64",
+      "version": "2.9.0-1~deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libffi8/copyright",
+      "name": "libffi8:amd64",
+      "version": "3.4.8-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libfontconfig1/copyright",
+      "name": "libfontconfig1:amd64",
+      "version": "2.15.0-2.3"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libfreetype6/copyright",
+      "name": "libfreetype6:amd64",
+      "version": "2.13.3+dfsg-1+deb13u2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libfribidi0/copyright",
+      "name": "libfribidi0:amd64",
+      "version": "1.0.16-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libgcc-s1/copyright",
+      "name": "libgcc-s1:amd64",
+      "version": "14.2.0-19"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libgcrypt20/copyright",
+      "name": "libgcrypt20:amd64",
+      "version": "1.11.0-7+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libgdbm6t64/copyright",
+      "name": "libgdbm6t64:amd64",
+      "version": "1.24-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libgif7/copyright",
+      "name": "libgif7:amd64",
+      "version": "5.2.2-1+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libglib2.0-0t64/copyright",
+      "name": "libglib2.0-0t64:amd64",
+      "version": "2.84.4-3~deb13u5"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libgmp10/copyright",
+      "name": "libgmp10:amd64",
+      "version": "2:6.3.0+dfsg-3"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libgnutls30t64/copyright",
+      "name": "libgnutls30t64:amd64",
+      "version": "3.8.9-3+deb13u4"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libgomp1/copyright",
+      "name": "libgomp1:amd64",
+      "version": "14.2.0-19"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libgpg-error0/copyright",
+      "name": "libgpg-error0:amd64",
+      "version": "1.51-4"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libgpgme11t64/copyright",
+      "name": "libgpgme11t64:amd64",
+      "version": "1.24.2-3+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libgpgmepp6t64/copyright",
+      "name": "libgpgmepp6t64:amd64",
+      "version": "1.24.2-3+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libgraphite2-3/copyright",
+      "name": "libgraphite2-3:amd64",
+      "version": "1.3.14-2+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libgssapi-krb5-2/copyright",
+      "name": "libgssapi-krb5-2:amd64",
+      "version": "1.21.3-5+deb13u2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libharfbuzz0b/copyright",
+      "name": "libharfbuzz0b:amd64",
+      "version": "10.2.0-1+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libhogweed6t64/copyright",
+      "name": "libhogweed6t64:amd64",
+      "version": "3.10.1-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libicu76/copyright",
+      "name": "libicu76:amd64",
+      "version": "76.1-4"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libidn2-0/copyright",
+      "name": "libidn2-0:amd64",
+      "version": "2.3.8-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libjbig0/copyright",
+      "name": "libjbig0:amd64",
+      "version": "2.1-6.1+b2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libjpeg62-turbo/copyright",
+      "name": "libjpeg62-turbo:amd64",
+      "version": "1:2.1.5-4"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libk5crypto3/copyright",
+      "name": "libk5crypto3:amd64",
+      "version": "1.21.3-5+deb13u2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libkeyutils1/copyright",
+      "name": "libkeyutils1:amd64",
+      "version": "1.6.3-6"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libkrb5-3/copyright",
+      "name": "libkrb5-3:amd64",
+      "version": "1.21.3-5+deb13u2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libkrb5support0/copyright",
+      "name": "libkrb5support0:amd64",
+      "version": "1.21.3-5+deb13u2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libksba8/copyright",
+      "name": "libksba8:amd64",
+      "version": "1.6.7-2+b1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/liblastlog2-2/copyright",
+      "name": "liblastlog2-2:amd64",
+      "version": "2.41.5-0+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/liblcms2-2/copyright",
+      "name": "liblcms2-2:amd64",
+      "version": "2.16-2+deb13u2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libldap2/copyright",
+      "name": "libldap2:amd64",
+      "version": "2.6.10+dfsg-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libleptonica6/copyright",
+      "name": "libleptonica6:amd64",
+      "version": "1.84.1-4"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/liblerc4/copyright",
+      "name": "liblerc4:amd64",
+      "version": "4.0.0+ds-5"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/liblz4-1/copyright",
+      "name": "liblz4-1:amd64",
+      "version": "1.10.0-4"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/liblzma5/copyright",
+      "name": "liblzma5:amd64",
+      "version": "5.8.1-1+deb13u2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libmd0/copyright",
+      "name": "libmd0:amd64",
+      "version": "1.1.0-2+b1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libmount1/copyright",
+      "name": "libmount1:amd64",
+      "version": "2.41.5-0+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libncursesw6/copyright",
+      "name": "libncursesw6:amd64",
+      "version": "6.5+20250216-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libnettle8t64/copyright",
+      "name": "libnettle8t64:amd64",
+      "version": "3.10.1-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libnghttp2-14/copyright",
+      "name": "libnghttp2-14:amd64",
+      "version": "1.64.0-1.1+deb13u2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libnghttp3-9/copyright",
+      "name": "libnghttp3-9:amd64",
+      "version": "1.8.0-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libngtcp2-16/copyright",
+      "name": "libngtcp2-16:amd64",
+      "version": "1.11.0-1+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libngtcp2-crypto-gnutls8/copyright",
+      "name": "libngtcp2-crypto-gnutls8:amd64",
+      "version": "1.11.0-1+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libnpth0t64/copyright",
+      "name": "libnpth0t64:amd64",
+      "version": "1.8-3"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libnspr4/copyright",
+      "name": "libnspr4:amd64",
+      "version": "2:4.36-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libnss3/copyright",
+      "name": "libnss3:amd64",
+      "version": "2:3.110-1+deb13u5"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libopenjp2-7/copyright",
+      "name": "libopenjp2-7:amd64",
+      "version": "2.5.3-2.1~deb13u2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libp11-kit0/copyright",
+      "name": "libp11-kit0:amd64",
+      "version": "0.25.5-3"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libpam-modules/copyright",
+      "name": "libpam-modules:amd64",
+      "version": "1.7.0-5"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libpam-modules-bin/copyright",
+      "name": "libpam-modules-bin",
+      "version": "1.7.0-5"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libpam-runtime/copyright",
+      "name": "libpam-runtime",
+      "version": "1.7.0-5"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libpam0g/copyright",
+      "name": "libpam0g:amd64",
+      "version": "1.7.0-5"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libpango-1.0-0/copyright",
+      "name": "libpango-1.0-0:amd64",
+      "version": "1.56.3-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libpangocairo-1.0-0/copyright",
+      "name": "libpangocairo-1.0-0:amd64",
+      "version": "1.56.3-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libpangoft2-1.0-0/copyright",
+      "name": "libpangoft2-1.0-0:amd64",
+      "version": "1.56.3-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libpcre2-8-0/copyright",
+      "name": "libpcre2-8-0:amd64",
+      "version": "10.46-1~deb13u3"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libpixman-1-0/copyright",
+      "name": "libpixman-1-0:amd64",
+      "version": "0.44.0-3"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libpng16-16t64/copyright",
+      "name": "libpng16-16t64:amd64",
+      "version": "1.6.48-1+deb13u6"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libpoppler147/copyright",
+      "name": "libpoppler147:amd64",
+      "version": "25.03.0-5+deb13u4"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libpsl5t64/copyright",
+      "name": "libpsl5t64:amd64",
+      "version": "0.21.2-1.1+b1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libreadline8t64/copyright",
+      "name": "libreadline8t64:amd64",
+      "version": "8.2-6"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/librtmp1/copyright",
+      "name": "librtmp1:amd64",
+      "version": "2.4+20151223.gitfa8646d.1-2+b5"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libsasl2-2/copyright",
+      "name": "libsasl2-2:amd64",
+      "version": "2.1.28+dfsg1-9"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libsasl2-modules-db/copyright",
+      "name": "libsasl2-modules-db:amd64",
+      "version": "2.1.28+dfsg1-9"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libseccomp2/copyright",
+      "name": "libseccomp2:amd64",
+      "version": "2.6.0-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libselinux1/copyright",
+      "name": "libselinux1:amd64",
+      "version": "3.8.1-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libsemanage-common/copyright",
+      "name": "libsemanage-common",
+      "version": "3.8.1-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libsemanage2/copyright",
+      "name": "libsemanage2:amd64",
+      "version": "3.8.1-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libsepol2/copyright",
+      "name": "libsepol2:amd64",
+      "version": "3.8.1-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libsharpyuv0/copyright",
+      "name": "libsharpyuv0:amd64",
+      "version": "1.5.0-0.1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libsmartcols1/copyright",
+      "name": "libsmartcols1:amd64",
+      "version": "2.41.5-0+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libsqlite3-0/copyright",
+      "name": "libsqlite3-0:amd64",
+      "version": "3.46.1-7+deb13u2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libssh2-1t64/copyright",
+      "name": "libssh2-1t64:amd64",
+      "version": "1.11.1-1+deb13u2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libssl3t64/copyright",
+      "name": "libssl3t64:amd64",
+      "version": "3.5.9-1~deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libstdc++6/copyright",
+      "name": "libstdc++6:amd64",
+      "version": "14.2.0-19"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libsystemd0/copyright",
+      "name": "libsystemd0:amd64",
+      "version": "257.13-1~deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libtasn1-6/copyright",
+      "name": "libtasn1-6:amd64",
+      "version": "4.20.0-2+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libtesseract5/copyright",
+      "name": "libtesseract5:amd64",
+      "version": "5.5.0-1+b1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libthai-data/copyright",
+      "name": "libthai-data",
+      "version": "0.1.29-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libthai0/copyright",
+      "name": "libthai0:amd64",
+      "version": "0.1.29-2+b1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libtiff6/copyright",
+      "name": "libtiff6:amd64",
+      "version": "4.7.0-3+deb13u3"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libtinfo6/copyright",
+      "name": "libtinfo6:amd64",
+      "version": "6.5+20250216-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libudev1/copyright",
+      "name": "libudev1:amd64",
+      "version": "257.13-1~deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libunistring5/copyright",
+      "name": "libunistring5:amd64",
+      "version": "1.3-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libuuid1/copyright",
+      "name": "libuuid1:amd64",
+      "version": "2.41.5-0+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libwebp7/copyright",
+      "name": "libwebp7:amd64",
+      "version": "1.5.0-0.1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libwebpmux3/copyright",
+      "name": "libwebpmux3:amd64",
+      "version": "1.5.0-0.1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libx11-6/copyright",
+      "name": "libx11-6:amd64",
+      "version": "2:1.8.12-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libx11-data/copyright",
+      "name": "libx11-data",
+      "version": "2:1.8.12-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libxau6/copyright",
+      "name": "libxau6:amd64",
+      "version": "1:1.0.11-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libxcb-render0/copyright",
+      "name": "libxcb-render0:amd64",
+      "version": "1.17.0-2+b1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libxcb-shm0/copyright",
+      "name": "libxcb-shm0:amd64",
+      "version": "1.17.0-2+b1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libxcb1/copyright",
+      "name": "libxcb1:amd64",
+      "version": "1.17.0-2+b1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libxdmcp6/copyright",
+      "name": "libxdmcp6:amd64",
+      "version": "1:1.1.5-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libxext6/copyright",
+      "name": "libxext6:amd64",
+      "version": "2:1.3.4-1+b3"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libxml2/copyright",
+      "name": "libxml2:amd64",
+      "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libxrender1/copyright",
+      "name": "libxrender1:amd64",
+      "version": "1:0.9.12-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libxxhash0/copyright",
+      "name": "libxxhash0:amd64",
+      "version": "0.8.3-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/libzstd1/copyright",
+      "name": "libzstd1:amd64",
+      "version": "1.5.7+dfsg-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/login/copyright",
+      "name": "login",
+      "version": "1:4.16.0-2+really2.41.5-0+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/login.defs/copyright",
+      "name": "login.defs",
+      "version": "1:4.17.4-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/mawk/copyright",
+      "name": "mawk",
+      "version": "1.3.4.20250131-1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/mount/copyright",
+      "name": "mount",
+      "version": "2.41.5-0+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/ncurses-base/copyright",
+      "name": "ncurses-base",
+      "version": "6.5+20250216-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/ncurses-bin/copyright",
+      "name": "ncurses-bin",
+      "version": "6.5+20250216-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/netbase/copyright",
+      "name": "netbase",
+      "version": "6.5"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/openssl/copyright",
+      "name": "openssl",
+      "version": "3.5.9-1~deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/openssl-provider-legacy/copyright",
+      "name": "openssl-provider-legacy",
+      "version": "3.5.9-1~deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/passwd/copyright",
+      "name": "passwd",
+      "version": "1:4.17.4-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/perl-base/copyright",
+      "name": "perl-base",
+      "version": "5.40.1-6+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/pinentry-curses/copyright",
+      "name": "pinentry-curses",
+      "version": "1.3.1-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/poppler-utils/copyright",
+      "name": "poppler-utils",
+      "version": "25.03.0-5+deb13u4"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/readline-common/copyright",
+      "name": "readline-common",
+      "version": "8.2-6"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/sed/copyright",
+      "name": "sed",
+      "version": "4.9-2+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/sqv/copyright",
+      "name": "sqv",
+      "version": "1.3.0-3+b2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/sysvinit-utils/copyright",
+      "name": "sysvinit-utils",
+      "version": "3.14-4"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/tar/copyright",
+      "name": "tar",
+      "version": "1.35+dfsg-3.1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/tesseract-ocr/copyright",
+      "name": "tesseract-ocr",
+      "version": "5.5.0-1+b1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/tesseract-ocr-eng/copyright",
+      "name": "tesseract-ocr-eng",
+      "version": "1:4.1.0-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/tesseract-ocr-fra/copyright",
+      "name": "tesseract-ocr-fra",
+      "version": "1:4.1.0-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/tesseract-ocr-osd/copyright",
+      "name": "tesseract-ocr-osd",
+      "version": "1:4.1.0-2"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/tzdata/copyright",
+      "name": "tzdata",
+      "version": "2026f-0+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/util-linux/copyright",
+      "name": "util-linux",
+      "version": "2.41.5-0+deb13u1"
+    },
+    {
+      "image_copyright_file": "/usr/share/doc/zlib1g/copyright",
+      "name": "zlib1g:amd64",
+      "version": "1:1.3.dfsg+really1.3.1-1+deb13u1"
+    }
+  ],
+  "id": "sha256:15d63f1b7f6f8fb36ac88fa1ec8ebd0c64c0dec1b405d7a087ef2398a49764a3",
+  "platform": "linux/amd64",
+  "python_packages": [
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "annotated-doc",
+      "version": "0.0.7"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "annotated-types",
+      "version": "0.8.0"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "MIT",
+      "name": "anthropic",
+      "version": "1.17.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "anyio",
+      "version": "4.16.0"
+    },
+    {
+      "license_classifiers": [
+        "Mozilla Public License 2.0 (MPL 2.0)"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "MPL-2.0",
+      "name": "certifi",
+      "version": "2026.11.20"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT-0",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "cffi",
+      "version": "2.1.1"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "MIT",
+      "name": "charset-normalizer",
+      "version": "3.5.3"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE.txt"
+      ],
+      "license_label": "",
+      "name": "click",
+      "version": "8.5.1"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "cloudpickle",
+      "version": "3.1.3"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE.txt",
+        "licenses/NOTICE.txt"
+      ],
+      "license_label": "Apache-2.0",
+      "name": "coverage",
+      "version": "7.17.5"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0 OR BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE",
+        "licenses/LICENSE.APACHE",
+        "licenses/LICENSE.BSD"
+      ],
+      "license_label": "",
+      "name": "cryptography",
+      "version": "50.0.2"
+    },
+    {
+      "license_classifiers": [
+        "Apache Software License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "Apache-2.0",
+      "name": "cwevals",
+      "version": "0.0.1b3"
+    },
+    {
+      "license_classifiers": [
+        "Python Software Foundation License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "license_label": "PSFL",
+      "name": "defusedxml",
+      "version": "0.7.1"
+    },
+    {
+      "license_classifiers": [
+        "Apache Software License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "license_label": "Apache License, Version 2.0",
+      "name": "distro",
+      "version": "1.9.0"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE.md"
+      ],
+      "license_label": "MIT",
+      "name": "docstring_parser",
+      "version": "0.18.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "fastapi",
+      "version": "0.165.0"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "filelock",
+      "version": "4.2.4"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "fsspec",
+      "version": "2026.9.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "grpcio",
+      "version": "1.85.4"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE.txt"
+      ],
+      "license_label": "MIT",
+      "name": "h11",
+      "version": "0.16.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "h2",
+      "version": "4.4.1"
+    },
+    {
+      "license_classifiers": [
+        "Apache Software License"
+      ],
+      "license_expression": "Apache-2.0",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "hf-xet",
+      "version": "1.8.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "hpack",
+      "version": "4.2.0"
+    },
+    {
+      "license_classifiers": [
+        "BSD License"
+      ],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE.md"
+      ],
+      "license_label": "",
+      "name": "httpcore",
+      "version": "1.0.9"
+    },
+    {
+      "license_classifiers": [
+        "BSD License"
+      ],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE.md"
+      ],
+      "license_label": "",
+      "name": "httpcore2",
+      "version": "2.16.2"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE",
+        "licenses/vendor/http-parser/LICENSE-MIT",
+        "licenses/vendor/llhttp/LICENSE"
+      ],
+      "license_label": "",
+      "name": "httptools",
+      "version": "0.9.0"
+    },
+    {
+      "license_classifiers": [
+        "BSD License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE.md"
+      ],
+      "license_label": "BSD-3-Clause",
+      "name": "httpx",
+      "version": "0.28.1"
+    },
+    {
+      "license_classifiers": [
+        "BSD License"
+      ],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE.md"
+      ],
+      "license_label": "",
+      "name": "httpx2",
+      "version": "2.16.2"
+    },
+    {
+      "license_classifiers": [
+        "Apache Software License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "Apache-2.0",
+      "name": "huggingface_hub",
+      "version": "2.4.0"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "license_label": null,
+      "name": "hyperframe",
+      "version": "6.1.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE.md"
+      ],
+      "license_label": "",
+      "name": "idna",
+      "version": "3.20"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "iniconfig",
+      "version": "2.3.1"
+    },
+    {
+      "license_classifiers": [
+        "BSD License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE.txt"
+      ],
+      "license_label": "",
+      "name": "Jinja2",
+      "version": "3.1.6"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "jiter",
+      "version": "0.19.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE.txt"
+      ],
+      "license_label": "",
+      "name": "joblib",
+      "version": "1.6.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "librt",
+      "version": "0.17.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": null,
+      "license_files": [],
+      "license_label": "",
+      "name": "litmus-rag",
+      "version": "0.3.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": null,
+      "license_files": [],
+      "license_label": "",
+      "name": "litmus-rag",
+      "version": "0.3.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE.txt",
+        "licenses/LICENSES.txt"
+      ],
+      "license_label": "BSD-3-Clause",
+      "name": "lxml",
+      "version": "6.1.3"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE",
+        "licenses/LICENSE.markdown-it"
+      ],
+      "license_label": "",
+      "name": "markdown-it-py",
+      "version": "4.3.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE.txt"
+      ],
+      "license_label": "",
+      "name": "MarkupSafe",
+      "version": "3.0.3"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "license_label": "",
+      "name": "mdurl",
+      "version": "0.1.2"
+    },
+    {
+      "license_classifiers": [
+        "BSD License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "license_label": "BSD",
+      "name": "mpmath",
+      "version": "1.3.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE",
+        "licenses/mypy/typeshed/LICENSE"
+      ],
+      "license_label": "",
+      "name": "mypy",
+      "version": "1.20.2"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "mypy_extensions",
+      "version": "1.2.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE.md"
+      ],
+      "license_label": "",
+      "name": "narwhals",
+      "version": "2.29.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE.txt"
+      ],
+      "license_label": "",
+      "name": "networkx",
+      "version": "3.6.1"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "license_files": [
+        "licenses/LICENSE.txt",
+        "licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+        "licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+        "licenses/numpy/_core/src/highway/LICENSE",
+        "licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+        "licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+        "licenses/numpy/_core/src/umath/svml/LICENSE",
+        "licenses/numpy/fft/pocketfft/LICENSE.md",
+        "licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+        "licenses/numpy/ma/LICENSE",
+        "licenses/numpy/random/LICENSE.md",
+        "licenses/numpy/random/src/distributions/LICENSE.md",
+        "licenses/numpy/random/src/mt19937/LICENSE.md",
+        "licenses/numpy/random/src/pcg64/LICENSE.md",
+        "licenses/numpy/random/src/philox/LICENSE.md",
+        "licenses/numpy/random/src/sfc64/LICENSE.md",
+        "licenses/numpy/random/src/splitmix64/LICENSE.md"
+      ],
+      "license_label": "",
+      "name": "numpy",
+      "version": "2.4.6"
+    },
+    {
+      "license_classifiers": [
+        "Apache Software License",
+        "GNU General Public License (GPL)",
+        "GNU Library or Lesser General Public License (LGPL)"
+      ],
+      "license_expression": null,
+      "license_files": [],
+      "license_label": "",
+      "name": "odfpy",
+      "version": "1.4.1"
+    },
+    {
+      "license_classifiers": [
+        "Apache Software License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "Apache-2.0",
+      "name": "openai",
+      "version": "2.54.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "opentelemetry-api",
+      "version": "1.45.2"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "opentelemetry-exporter-otlp-proto-common",
+      "version": "1.45.2"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "opentelemetry-proto",
+      "version": "1.45.2"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "opentelemetry-sdk",
+      "version": "1.45.2"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "opentelemetry-semantic-conventions",
+      "version": "0.66b2"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0 OR BSD-2-Clause",
+      "license_files": [
+        "licenses/LICENSE",
+        "licenses/LICENSE.APACHE",
+        "licenses/LICENSE.BSD"
+      ],
+      "license_label": "",
+      "name": "packaging",
+      "version": "26.4"
+    },
+    {
+      "license_classifiers": [
+        "Mozilla Public License 2.0 (MPL 2.0)"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "pathspec",
+      "version": "1.1.1"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "license_label": "MIT",
+      "name": "pdf2image",
+      "version": "1.17.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT-CMU",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "pillow",
+      "version": "13.0.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/AUTHORS.txt",
+        "licenses/LICENSE.txt",
+        "licenses/src/pip/_vendor/cachecontrol/LICENSE.txt",
+        "licenses/src/pip/_vendor/certifi/LICENSE",
+        "licenses/src/pip/_vendor/distlib/LICENSE.txt",
+        "licenses/src/pip/_vendor/distro/LICENSE",
+        "licenses/src/pip/_vendor/idna/LICENSE.md",
+        "licenses/src/pip/_vendor/msgpack/COPYING",
+        "licenses/src/pip/_vendor/packaging/LICENSE",
+        "licenses/src/pip/_vendor/packaging/LICENSE.APACHE",
+        "licenses/src/pip/_vendor/packaging/LICENSE.BSD",
+        "licenses/src/pip/_vendor/pkg_resources/LICENSE",
+        "licenses/src/pip/_vendor/platformdirs/LICENSE",
+        "licenses/src/pip/_vendor/pygments/LICENSE",
+        "licenses/src/pip/_vendor/pyproject_hooks/LICENSE",
+        "licenses/src/pip/_vendor/requests/LICENSE",
+        "licenses/src/pip/_vendor/resolvelib/LICENSE",
+        "licenses/src/pip/_vendor/rich/LICENSE",
+        "licenses/src/pip/_vendor/tomli/LICENSE",
+        "licenses/src/pip/_vendor/tomli_w/LICENSE",
+        "licenses/src/pip/_vendor/truststore/LICENSE",
+        "licenses/src/pip/_vendor/urllib3/LICENSE.txt"
+      ],
+      "license_label": "",
+      "name": "pip",
+      "version": "26.3"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "platformdirs",
+      "version": "4.14.8"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "MIT",
+      "name": "pluggy",
+      "version": "1.7.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "portalocker",
+      "version": "4.4.2"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0 AND BSD-2-Clause",
+      "license_files": [
+        "licenses/LICENSE",
+        "licenses/NOTICE"
+      ],
+      "license_label": "",
+      "name": "prometheus_client",
+      "version": "0.26.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "license_label": "3-Clause BSD License",
+      "name": "protobuf",
+      "version": "7.36.2"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "LGPL-3.0-only",
+      "license_files": [
+        "licenses/LICENSE.txt"
+      ],
+      "license_label": "",
+      "name": "psycopg",
+      "version": "3.3.9"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "LGPL-3.0-only",
+      "license_files": [
+        "licenses/LICENSE.txt"
+      ],
+      "license_label": "",
+      "name": "psycopg-binary",
+      "version": "3.3.9"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "pycparser",
+      "version": "3.12"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "pydantic",
+      "version": "2.14.4"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "pydantic-settings",
+      "version": "2.16.3"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "pydantic_core",
+      "version": "2.50.5"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-2-Clause",
+      "license_files": [
+        "licenses/AUTHORS",
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "Pygments",
+      "version": "2.21.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/AUTHORS.rst",
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "PyJWT",
+      "version": "2.15.1"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "pypdf",
+      "version": "6.21.4"
+    },
+    {
+      "license_classifiers": [
+        "Apache Software License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "license_label": "Apache License 2.0",
+      "name": "pytesseract",
+      "version": "0.3.13"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/AUTHORS",
+        "licenses/LICENSE"
+      ],
+      "license_label": "MIT",
+      "name": "pytest",
+      "version": "8.4.2"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "pytest-asyncio",
+      "version": "1.5.0"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/AUTHORS.rst",
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "pytest-cov",
+      "version": "7.1.0"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "MIT",
+      "name": "python-docx",
+      "version": "1.2.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "BSD-3-Clause",
+      "name": "python-dotenv",
+      "version": "1.2.4"
+    },
+    {
+      "license_classifiers": [
+        "Apache Software License"
+      ],
+      "license_expression": "Apache-2.0",
+      "license_files": [
+        "licenses/LICENSE.txt"
+      ],
+      "license_label": "",
+      "name": "python-multipart",
+      "version": "0.0.34"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "license_label": "MIT",
+      "name": "python-pptx",
+      "version": "1.0.2"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "MIT",
+      "name": "PyYAML",
+      "version": "6.0.4"
+    },
+    {
+      "license_classifiers": [
+        "Apache Software License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "Apache-2.0",
+      "name": "qdrant-client",
+      "version": "1.20.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "license_label": "Apache2.0",
+      "name": "rank-bm25",
+      "version": "0.2.2"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0 AND CNRI-Python",
+      "license_files": [
+        "licenses/LICENSE.txt"
+      ],
+      "license_label": "",
+      "name": "regex",
+      "version": "2026.11.24"
+    },
+    {
+      "license_classifiers": [
+        "Apache Software License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE",
+        "licenses/NOTICE"
+      ],
+      "license_label": "Apache-2.0",
+      "name": "requests",
+      "version": "2.34.2"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "MIT",
+      "name": "rich",
+      "version": "15.0.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "ruff",
+      "version": "0.17.6"
+    },
+    {
+      "license_classifiers": [
+        "Apache Software License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "safetensors",
+      "version": "0.8.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/COPYING"
+      ],
+      "license_label": "",
+      "name": "scikit-learn",
+      "version": "1.9.1"
+    },
+    {
+      "license_classifiers": [
+        "BSD License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "license_label": null,
+      "name": "scipy",
+      "version": "1.17.1"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0",
+      "license_files": [
+        "licenses/LICENSE",
+        "licenses/NOTICE.txt"
+      ],
+      "license_label": "",
+      "name": "sentence-transformers",
+      "version": "5.7.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "setuptools",
+      "version": "79.0.1"
+    },
+    {
+      "license_classifiers": [
+        "ISC License (ISCL)"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "license_label": "ISC License",
+      "name": "shellingham",
+      "version": "1.5.4"
+    },
+    {
+      "license_classifiers": [
+        "MIT License",
+        "Apache Software License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "LICENSE",
+        "LICENSE.APACHE2",
+        "LICENSE.MIT"
+      ],
+      "license_label": "MIT OR Apache-2.0",
+      "name": "sniffio",
+      "version": "1.3.1"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/AUTHORS",
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "SQLAlchemy",
+      "version": "2.1.9"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE.md"
+      ],
+      "license_label": "",
+      "name": "starlette",
+      "version": "1.10.0"
+    },
+    {
+      "license_classifiers": [
+        "BSD License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/AUTHORS",
+        "licenses/LICENSE"
+      ],
+      "license_label": "BSD",
+      "name": "sympy",
+      "version": "1.14.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "threadpoolctl",
+      "version": "3.8.0"
+    },
+    {
+      "license_classifiers": [
+        "Apache Software License"
+      ],
+      "license_expression": null,
+      "license_files": [],
+      "license_label": "",
+      "name": "tokenizers",
+      "version": "0.23.3"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib",
+      "license_files": [
+        "licenses/LICENSE",
+        "licenses/third_party/FP16/LICENSE",
+        "licenses/third_party/FXdiv/LICENSE",
+        "licenses/third_party/NNPACK/LICENSE",
+        "licenses/third_party/NVTX/LICENSE.txt",
+        "licenses/third_party/VulkanMemoryAllocator/LICENSE.txt",
+        "licenses/third_party/XNNPACK/LICENSE",
+        "licenses/third_party/aiter/3rdparty/composable_kernel/LICENSE",
+        "licenses/third_party/aiter/LICENSE",
+        "licenses/third_party/composable_kernel/LICENSE",
+        "licenses/third_party/concurrentqueue/moodycamel/LICENSE.md",
+        "licenses/third_party/cpp-httplib/LICENSE",
+        "licenses/third_party/cpuinfo/LICENSE",
+        "licenses/third_party/cpuinfo/deps/clog/LICENSE",
+        "licenses/third_party/cudnn_frontend/LICENSE-MIT.txt",
+        "licenses/third_party/cudnn_frontend/LICENSE.txt",
+        "licenses/third_party/cudnn_frontend/python/cudnn/moe_ep/_megamoe_backend/cutedsl_src/LICENSE.Apache-2.0",
+        "licenses/third_party/cutlass/LICENSE.txt",
+        "licenses/third_party/fbgemm/LICENSE",
+        "licenses/third_party/fbgemm/external/asmjit/LICENSE.md",
+        "licenses/third_party/fbgemm/external/composable_kernel/LICENSE",
+        "licenses/third_party/fbgemm/external/cpuinfo/LICENSE",
+        "licenses/third_party/fbgemm/external/cpuinfo/deps/clog/LICENSE",
+        "licenses/third_party/fbgemm/external/cutlass/LICENSE.txt",
+        "licenses/third_party/flash-attention/LICENSE",
+        "licenses/third_party/flash-attention/csrc/composable_kernel/LICENSE",
+        "licenses/third_party/flash-attention/csrc/cutlass/LICENSE.txt",
+        "licenses/third_party/flash-attention/flash_attn/cute/LICENSE",
+        "licenses/third_party/flash-attention/third_party/aiter/3rdparty/composable_kernel/LICENSE",
+        "licenses/third_party/flash-attention/third_party/aiter/LICENSE",
+        "licenses/third_party/flatbuffers/LICENSE",
+        "licenses/third_party/fmt/LICENSE",
+        "licenses/third_party/gemmlowp/gemmlowp/LICENSE",
+        "licenses/third_party/gloo/LICENSE",
+        "licenses/third_party/gloo/gloo/transport/uv/LICENSE.uvw",
+        "licenses/third_party/ideep/LICENSE",
+        "licenses/third_party/ideep/mkl-dnn/LICENSE",
+        "licenses/third_party/ideep/mkl-dnn/third_party/ittnotify/LICENSE.BSD",
+        "licenses/third_party/ideep/mkl-dnn/third_party/opencl/LICENSE",
+        "licenses/third_party/kineto/LICENSE",
+        "licenses/third_party/kineto/libkineto/third_party/dynolog_headers/LICENSE",
+        "licenses/third_party/llvm-openmp/LICENSE.txt",
+        "licenses/third_party/mimalloc/LICENSE",
+        "licenses/third_party/miniz-3.0.2/LICENSE",
+        "licenses/third_party/mslk/LICENSE",
+        "licenses/third_party/mslk/external/composable_kernel/LICENSE",
+        "licenses/third_party/mslk/external/cutlass/LICENSE.txt",
+        "licenses/third_party/mslk/mslk/attention/flash_attn/LICENSE",
+        "licenses/third_party/nlohmann/LICENSE.MIT",
+        "licenses/third_party/onnx/LICENSE",
+        "licenses/third_party/perfetto/LICENSE",
+        "licenses/third_party/pocketfft/LICENSE.md",
+        "licenses/third_party/protobuf/LICENSE",
+        "licenses/third_party/psimd/LICENSE",
+        "licenses/third_party/pthreadpool/LICENSE",
+        "licenses/third_party/pybind11/LICENSE",
+        "licenses/third_party/sleef/LICENSE.txt",
+        "licenses/third_party/tensorpipe/LICENSE.txt",
+        "licenses/third_party/tensorpipe/third_party/libnop/LICENSE",
+        "licenses/third_party/tensorpipe/third_party/libuv/LICENSE",
+        "licenses/third_party/tensorpipe/third_party/libuv/LICENSE-extra"
+      ],
+      "license_label": "",
+      "name": "torch",
+      "version": "2.15.0+cpu"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENCE"
+      ],
+      "license_label": "MPL-2.0 AND MIT",
+      "name": "tqdm",
+      "version": "4.70.1"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "Apache 2.0 License",
+      "name": "transformers",
+      "version": "5.24.1"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "truststore",
+      "version": "0.10.5"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "typer",
+      "version": "0.29.2"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "types-PyYAML",
+      "version": "6.0.12.20261122"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "typing-inspection",
+      "version": "0.4.5"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "PSF-2.0",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "typing_extensions",
+      "version": "4.16.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE.txt"
+      ],
+      "license_label": "",
+      "name": "urllib3",
+      "version": "2.8.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE.md"
+      ],
+      "license_label": "",
+      "name": "uvicorn",
+      "version": "0.54.0"
+    },
+    {
+      "license_classifiers": [
+        "Apache Software License",
+        "MIT License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE-APACHE",
+        "licenses/LICENSE-MIT"
+      ],
+      "license_label": "MIT License",
+      "name": "uvloop",
+      "version": "0.23.0"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": null,
+      "name": "wandb",
+      "version": "0.31.2"
+    },
+    {
+      "license_classifiers": [
+        "MIT License"
+      ],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "MIT",
+      "name": "watchfiles",
+      "version": "1.3.0"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "",
+      "name": "websockets",
+      "version": "17.4"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "license_files": [
+        "licenses/LICENSE.txt"
+      ],
+      "license_label": "",
+      "name": "wheel",
+      "version": "0.46.3"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": "BSD-2-Clause",
+      "license_files": [
+        "licenses/LICENSE.txt"
+      ],
+      "license_label": "",
+      "name": "xlsxwriter",
+      "version": "3.3.4"
+    },
+    {
+      "license_classifiers": [],
+      "license_expression": null,
+      "license_files": [
+        "licenses/LICENSE"
+      ],
+      "license_label": "BSD-2-Clause",
+      "name": "xxhash",
+      "version": "4.1.0"
+    }
+  ],
+  "tag": "litmus-demo-p1-check-backend:latest"
+}

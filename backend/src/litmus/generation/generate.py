@@ -185,6 +185,13 @@ def _default_model(provider: str, strategy: str) -> str:
     return settings.generator_model
 
 
+def _strategy_provider(strategy: str, requested: str | None = None) -> str:
+    provider = requested or settings.generator_provider
+    if strategy in ("graph", "agentic") and provider != "local":
+        return "anthropic"
+    return provider
+
+
 async def answer_question(
     question: str,
     top_k: int | None = None,
@@ -209,16 +216,15 @@ async def answer_question(
     Callers can specify strategy (classic/graph/agentic), provider (anthropic/openai/local),
     and model. Defaults are filled from settings for any omitted parameters.
 
-    Graph and Agentic strategies require Anthropic's Claude due to tool use and
-    entity extraction features. If requested with another provider, they will use
-    Anthropic anyway and this is reflected in the returned Answer.provider field.
+    Graph and Agentic use Ollama in local mode and Anthropic in cloud mode.
+    The actual provider is included in the returned answer.
 
     Args:
         question: The user's question to answer. Required.
         top_k: Max chunks to include in context (default 8). Ignored by agentic RAG
             (model controls retrieval).
         provider: Provider to use ("anthropic", "openai", "local"). If None, uses
-            settings.generator_provider. Ignored for graph/agentic (always Anthropic).
+            settings.generator_provider. Graph and Agentic support local or Anthropic.
         model: Model ID to use (e.g., "claude-sonnet-5", "gpt-4o-mini"). If None,
             uses defaults based on provider and strategy.
         prompt_version: Prompt template version (e.g., "default", "v2-structured").
@@ -277,12 +283,7 @@ async def answer_question_detailed(
         ``(answer, result)``; ``result`` is ``None`` when the strategy never ran
         or failed.
     """
-    # Graph and agentic strategies require Anthropic features (tool use, entity extraction).
-    # Override provider selection and surface this to caller via returned provider field.
-    if strategy in ("graph", "agentic"):
-        effective_provider = "anthropic"
-    else:
-        effective_provider = provider or settings.generator_provider
+    effective_provider = _strategy_provider(strategy, provider)
     model = model or _default_model(effective_provider, strategy)
     prompt_version = prompt_version or "default"
     top_k = settings.final_context_k if top_k is None else top_k
@@ -336,7 +337,6 @@ async def answer_question_detailed(
                 ),
                 reason="invalid_strategy",
             ), None
-        # Only classic honours a non-Anthropic provider; see Strategy.provider.
         strat.provider = effective_provider
 
         logger.info(
@@ -491,7 +491,7 @@ async def run_strategy_raw(
     Args:
         question: The question to answer.
         strategy: Strategy name to execute ("classic", "graph", "agentic").
-        model: Model to use. If None, defaults to Anthropic model for the strategy.
+        model: Model to use. If omitted, uses the configured provider's strategy default.
         top_k: Max chunks in context. Defaults to 8.
         prompt_version: Prompt template version. Defaults to "default".
         access: The caller's read scope (see :func:`answer_question`).
@@ -512,7 +512,8 @@ async def run_strategy_raw(
         ...     print(f"Answer: {result.answer}")
         ...     print(f"Trace: {result.trace}")
     """
-    model = model or _default_model("anthropic", strategy)
+    effective_provider = _strategy_provider(strategy)
+    model = model or _default_model(effective_provider, strategy)
     top_k = settings.final_context_k if top_k is None else top_k
     try:
         doc_count = await store_count(access)
@@ -547,6 +548,7 @@ async def run_strategy_raw(
         )
         return None, str(e)
 
+    strat.provider = effective_provider
     logger.info(
         "Strategy comparison started",
         extra_fields={
@@ -559,7 +561,9 @@ async def run_strategy_raw(
 
     with start_trace(
         name=f"compare:{strategy}",
-        inputs={"question": question, "strategy": strategy, "provider": "anthropic", "model": model},
+        inputs={
+            "question": question, "strategy": strategy, "provider": effective_provider, "model": model
+        },
         principal_id=access.principal_id if access else None,
     ) as trace, timing.activate() as timer:
         t0 = time.perf_counter()
@@ -607,7 +611,7 @@ async def run_strategy_raw(
                 result,
                 strategy=strategy,
                 model=model,
-                provider="anthropic",
+                provider=effective_provider,
                 total_ms=total_ms,
                 timer=timer,
                 trace=trace,

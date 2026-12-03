@@ -64,7 +64,7 @@ Set `TELEMETRY_MODE` in `.env`.
 | API keys, user identifiers, IP addresses | Never |
 
 Text is passed through a redaction hook before serialisation
-(`litmus.observability.tracing.langfuse_exporter.set_redactor`); the privacy module installs its
+(`app.tracing.langfuse_exporter.set_redactor`); the privacy module installs its
 PII redactor there. Long texts are truncated to 20,000 characters. Set
 `TELEMETRY_INCLUDE_CONTENT=false` to export timings and counts only.
 

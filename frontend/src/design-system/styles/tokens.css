@@ -1,4 +1,4 @@
-/* Theme literals are centralized here; aliases preserve existing markup. */
+/* P6a: specification 06. Theme literals live here; aliases retain existing markup. */
 :root {
   --dark-plane-base: #0f1112;
   --dark-plane-band-a: #1c2622;

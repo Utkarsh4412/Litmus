@@ -69,8 +69,7 @@ def main() -> int:
     themes = ["dark", "light"] if args.theme == "all" else [args.theme]
     results = {theme: check(theme) for theme in themes}
     if args.write_surfaces:
-        target = ROOT / "tools/artifacts/glass-surfaces.json"
-        target.parent.mkdir(parents=True, exist_ok=True)
+        target = ROOT / "docs/rebrand/tools/glass_surfaces.json"
         target.write_text(json.dumps({k: v[1] for k, v in results.items()}, indent=2) + "\n", encoding="utf-8")
     return 0 if all(v[0] for v in results.values()) else 1
 

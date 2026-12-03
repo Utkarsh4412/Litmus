@@ -16,7 +16,7 @@
 # Update this file when list prices change, and bump `as_of`. A deployment can
 # point MODEL_PRICING_PATH at its own copy (for example with negotiated rates).
 #
-# This file is the single source of truth: it is packaged with the backend, so
+# This file is the single source of truth (D-07): it is packaged with the backend, so
 # every install and image has prices. Edit it here; there is no second copy.
 
 [meta]

@@ -9,7 +9,7 @@ type Props = {
   output_tokens?: number;
   latency_ms?: number;
   iterations?: number;
-  /** Server-side estimate from backend/src/litmus/observability/data/model_pricing.toml; null when the model is unpriced. */
+  /** Server-side estimate from config/model_pricing.toml; null when the model is unpriced. */
   costUsd?: number | null;
   compact?: boolean;
 };

@@ -1,4 +1,4 @@
-"""What /health says about each feature, and what an eval run records about its judge.
+"""P1c-2: what /health says about each feature, and what an eval run records about its judge.
 
 No Grok pricing rows are added (prices come from the owner's console, never from a guess);
 the last tests pin that an unlisted OpenAI-compatible model yields "not priced", not a number.
@@ -58,6 +58,8 @@ class TestCapabilities:
         caps = capabilities(settings)
         assert caps["classic"]["enabled"] is True
         assert caps["generation"]["endpoint"] == "host.docker.internal:11434"
+        assert all(caps[name]["enabled"] for name in ("graph", "agentic", "graph_build"))
+        assert not caps["judge"]["enabled"]
 
     def test_everything_with_an_anthropic_key(self, settings, monkeypatch):
         _configure(settings, monkeypatch, generator_provider="anthropic", anthropic_api_key="k")

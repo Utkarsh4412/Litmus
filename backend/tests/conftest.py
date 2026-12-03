@@ -16,7 +16,7 @@ from litmus.config import settings as app_settings
 from litmus.schemas import Chunk, Source
 
 TEST_SETTINGS = {
-    "anthropic_api_key": "sk-ant-test-key-not-real",
+    "anthropic_api_key": "test-key-123",
     "qdrant_url": "http://localhost:6333",
     "qdrant_collection": "test-litmus",
     "embedding_model": "BAAI/bge-small-en-v1.5",

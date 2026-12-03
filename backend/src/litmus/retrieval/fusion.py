@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
+from itertools import zip_longest
 
 from litmus.schemas import Chunk
 
@@ -98,3 +99,14 @@ def reciprocal_rank_fusion(
         cand.fused_score = sum(1.0 / (k + r) for _, r in sorted(cand.ranks.items()))
 
     return sorted(by_id.values(), key=lambda c: (-c.fused_score, c.best_rank, c.chunk_id))
+
+
+def round_robin_fusion(dense: Sequence[Chunk], sparse: Sequence[Chunk]) -> list[FusedCandidate]:
+    """Interleave dense then BM25 by rank, keeping the first occurrence."""
+    candidates: dict[str, FusedCandidate] = {}
+    for rank, (a, b) in enumerate(zip_longest(dense, sparse), 1):
+        for name, chunk in (("dense", a), ("sparse", b)):
+            if chunk is not None:
+                candidate = candidates.setdefault(chunk.id, FusedCandidate(chunk))
+                candidate.ranks.setdefault(name, rank)
+    return list(candidates.values())

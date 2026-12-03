@@ -16,7 +16,7 @@ const args = process.argv.slice(2);
 const option = (name, fallback) => args.includes(name) ? args[args.indexOf(name) + 1] : fallback;
 const theme = option('--theme', 'dark');
 if (!['dark', 'light'].includes(theme)) throw new Error('--theme must be dark or light');
-const output = resolve(option('--out', 'tools/artifacts/screenshots'));
+const output = resolve(option('--out', `D:/litmus-zips/shots/p7`));
 const scenario = option('--fixture', 'hybrid');
 const visual = option('--visual', 'answer');
 const language = option('--lang', 'en');

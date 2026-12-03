@@ -5,7 +5,7 @@ import { cases, comparableReport, mismatchReport, disabledHealth, strategyResult
 import { measureBlur } from './blur_area.mjs';
 
 export async function auditVisualFixtures(context, width, { theme, output, axePath, manifest, only = '', profile = false }) {
-  const check = (condition, message) => { if (!condition) throw new Error(`Response ${width}/${theme}: ${message}`); };
+  const check = (condition, message) => { if (!condition) throw new Error(`P7 ${width}/${theme}: ${message}`); };
   async function audit(page, name, file, extra = {}) {
     await page.mouse.move(1, 1);
     await page.addScriptTag({ path: axePath });
@@ -40,15 +40,15 @@ export async function auditVisualFixtures(context, width, { theme, output, axePa
     // Measure the held API response through rendering, scroll and keyboard work.
     // Composer typing and the loading-slot insertion precede the response.
     await page.evaluate(() => {
-      window.__responseTasks = [];
-      window.__responseEntries = []; window.__responseTimings = { release: performance.now() };
-      performance.mark('response-response-release');
-      window.__responseObserver = new PerformanceObserver(list => { window.__responseTasks.push(...list.getEntries().map(e => e.duration)); window.__responseEntries.push(...list.getEntries().map(e => ({ start: e.startTime, duration: e.duration }))); });
-      window.__responseObserver.observe({ type: 'longtask' });
+      window.__p7Tasks = [];
+      window.__p7Entries = []; window.__p7Phases = { release: performance.now() };
+      performance.mark('p7-response-release');
+      window.__p7Observer = new PerformanceObserver(list => { window.__p7Tasks.push(...list.getEntries().map(e => e.duration)); window.__p7Entries.push(...list.getEntries().map(e => ({ start: e.startTime, duration: e.duration }))); });
+      window.__p7Observer.observe({ type: 'longtask' });
     });
     release();
     await page.locator('[data-evidence-score]').waitFor();
-    if (name === 'large') await page.evaluate(() => { window.__responseTimings.scoreReady = performance.now(); performance.mark('response-score-ready'); });
+    if (name === 'large') await page.evaluate(() => { window.__p7Phases.scoreReady = performance.now(); performance.mark('p7-score-ready'); });
     await page.locator('.retrieval-funnel').waitFor({ state: 'attached' });
     const after = await page.locator('.answer-slot').evaluate(el => ({ height: el.getBoundingClientRect().height, bottom: el.offsetTop + el.offsetHeight }));
     check(before.height === after.height && before.bottom === after.bottom, `response moved reserved bounds ${name}`);
@@ -86,26 +86,26 @@ export async function auditVisualFixtures(context, width, { theme, output, axePa
     if (name === 'timing-mismatch') check((await page.locator('.pipeline-trace').textContent()).includes('unattributed remainder'), 'measured other remainder');
     if (name === 'large') {
       await page.locator('.provenance-scroll table[aria-busy="false"]').waitFor({ state: 'attached' });
-      await page.evaluate(() => { window.__responseTimings.rowsReady = performance.now(); });
+      await page.evaluate(() => { window.__p7Phases.rowsReady = performance.now(); });
       check(await page.locator('.provenance-row').count() === 200, 'exactly 200 rows, no hidden duplicate');
       await page.locator('.provenance-scroll').scrollIntoViewIfNeeded();
       await page.locator('.provenance-scroll').evaluate(el => { el.scrollTop = el.scrollHeight - el.clientHeight; });
-      await page.evaluate(() => { window.__responseTimings.scrolled = performance.now(); });
+      await page.evaluate(() => { window.__p7Phases.scrolled = performance.now(); });
       const marker = page.locator('.citation-marker').first();
       await marker.focus(); await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab');
       check(await page.locator('.provenance-row[data-active="true"]').count() === 1, '200-row keyboard highlight');
       await marker.blur(); await page.mouse.move(1, 1);
-      await page.evaluate(() => { window.__responseTimings.focused = performance.now(); });
+      await page.evaluate(() => { window.__p7Phases.focused = performance.now(); });
     }
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    const longTasks = await page.evaluate(() => { window.__responseObserver.disconnect(); return window.__responseTasks; });
+    const longTasks = await page.evaluate(() => { window.__p7Observer.disconnect(); return window.__p7Tasks; });
     if (cdp) {
       const finished = new Promise(resolve => cdp.once('Tracing.tracingComplete', resolve));
       await cdp.send('Tracing.end'); await finished;
       await writeFile(resolve(output, `profile-${width}-${theme}.json`), JSON.stringify(traceEvents));
       await cdp.detach();
     }
-    if (name === 'large') check(Math.max(0, ...longTasks) <= 50, `200-row response long task ${Math.max(...longTasks)}ms ${JSON.stringify(await page.evaluate(() => ({ timings: window.__responseTimings, tasks: window.__responseEntries })))}`);
+    if (name === 'large') check(Math.max(0, ...longTasks) <= 50, `200-row response long task ${Math.max(...longTasks)}ms ${JSON.stringify(await page.evaluate(() => ({ phases: window.__p7Phases, tasks: window.__p7Entries })))}`);
     const requestedChunks = await page.evaluate(() => performance.getEntriesByType('resource').filter(r => /EvalOverview.*\.js/.test(r.name)).map(r => r.name));
     check(requestedChunks.length === 0, `Ask requested Recharts ${name}`);
     // Capture the relevant state; all underlying tables and evidence were checked above.

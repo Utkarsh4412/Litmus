@@ -276,7 +276,7 @@ class TestClassicOnTheFakeServer:
         assert raw.mode == "text"
 
     async def test_truncated_reply_is_refused_not_shown(self, xai, fake_chunks):
-        # finish_reason "length" means the JSON is cut off. The fragment is never
+        # D-26: finish_reason "length" means the JSON is cut off. The fragment is never
         # shown as an answer and no handle inside it is kept, even though one validates.
         result = await _classic(fake_chunks, "grok-truncated")
         assert result.refusal is True and result.grounded is False

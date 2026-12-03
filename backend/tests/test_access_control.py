@@ -417,8 +417,8 @@ class TestGraphStrategy:
             ),
             patch("litmus.retrieval.retrieve.embed_query_async", new=AsyncMock(return_value=VEC)),
             patch(
-                "litmus.strategies.graph.rerank_async",
-                new=AsyncMock(side_effect=lambda q, chunks, top_k: chunks[:top_k]),
+                "litmus.strategies.graph.rerank_scored_async",
+                new=AsyncMock(side_effect=lambda q, chunks, top_k: RerankOutcome.unscored(chunks[:top_k])),
             ),
             patch("litmus.strategies.graph.generate_structured", new=fake_generate),
         ):

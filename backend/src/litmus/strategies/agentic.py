@@ -49,6 +49,7 @@ from litmus.generation.grounding import (
     validation_attributes,
 )
 from litmus.generation.providers.anthropic_provider import tool_use_loop
+from litmus.generation.providers.local import tool_use_loop as local_tool_use_loop
 from litmus.governance.access import AccessScope
 from litmus.observability.logs import get_structured_logger
 from litmus.observability.timing import stage
@@ -319,7 +320,8 @@ class AgenticRAG(Strategy):
         # The loop's own time is generation; the retrieval its search tool runs
         # is timed as retrieval inside it and not counted twice.
         with stage("generation"):
-            out = await tool_use_loop(
+            run_tools = local_tool_use_loop if self.provider == "local" else tool_use_loop
+            out = await run_tools(
                 model=model,
                 system=_SYSTEM,
                 user_message=f"Question: {question}",

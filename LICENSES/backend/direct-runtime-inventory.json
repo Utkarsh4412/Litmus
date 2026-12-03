@@ -1,0 +1,343 @@
+{
+  "direct_runtime": [
+    {
+      "declared_requirement": "anthropic<2.0,>=0.39",
+      "files": {
+        "LICENSES/backend/anthropic/LICENSE": "8bf96984ff8bcfae7e48cae76a529e8a25317ba9e02abf7fd3cc64fdf95657a6"
+      },
+      "license_metadata": "MIT License",
+      "package": "anthropic",
+      "source": "Installed package in the project virtual environment",
+      "version": "1.15.0"
+    },
+    {
+      "declared_requirement": "fastapi<1.0,>=0.115",
+      "files": {
+        "LICENSES/backend/fastapi/LICENSE": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e"
+      },
+      "license_metadata": "MIT",
+      "package": "fastapi",
+      "source": "Installed package in the project virtual environment",
+      "version": "0.143.2"
+    },
+    {
+      "declared_requirement": "httpx<1.0,>=0.27",
+      "files": {
+        "LICENSES/backend/httpx/LICENSE.md": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d"
+      },
+      "license_metadata": "BSD License",
+      "package": "httpx",
+      "source": "Installed package in the project virtual environment",
+      "version": "0.28.1"
+    },
+    {
+      "declared_requirement": "jinja2<4.0,>=3.1",
+      "files": {
+        "LICENSES/backend/jinja2/LICENSE.txt": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
+      },
+      "license_metadata": "BSD License",
+      "package": "jinja2",
+      "source": "Installed package in the project virtual environment",
+      "version": "3.1.6"
+    },
+    {
+      "declared_requirement": "odfpy<2.0,>=1.4",
+      "files": {
+        "LICENSES/backend/odfpy/APACHE-LICENSE-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "LICENSES/backend/odfpy/GPL-LICENSE-2.txt": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6"
+      },
+      "license_metadata": "Apache Software License, GNU General Public License (GPL), GNU Library or Lesser General Public License (LGPL)",
+      "package": "odfpy",
+      "source": "Exact PyPI source distribution https://files.pythonhosted.org/packages/97/73/8ade73f6749177003f7ce3304f524774adda96e6aaab30ea79fd8fda7934/odfpy-1.4.1.tar.gz (SHA-256 db766a6e59c5103212f3cc92ec8dd50a0f3a02790233ed0b52148b70d3c438ec)",
+      "version": "1.4.1"
+    },
+    {
+      "declared_requirement": "openai<3.0,>=1.50",
+      "files": {
+        "LICENSES/backend/openai/LICENSE": "636eb7d79da9bb6d515a4b3fd417aa26679eb3cf16396ddab4bc55fa74e616e4"
+      },
+      "license_metadata": "Apache Software License",
+      "package": "openai",
+      "source": "Installed package in the project virtual environment",
+      "version": "2.54.0"
+    },
+    {
+      "declared_requirement": "pdf2image<2.0,>=1.17",
+      "files": {
+        "LICENSES/backend/pdf2image/LICENSE": "6451a49275ddf393b9e113e70cdc358db35e4356c97fd9688183e49bc8e24409"
+      },
+      "license_metadata": "MIT License",
+      "package": "pdf2image",
+      "source": "Installed package in the project virtual environment",
+      "version": "1.17.0"
+    },
+    {
+      "declared_requirement": "prometheus-client<1.0,>=0.20",
+      "files": {
+        "LICENSES/backend/prometheus-client/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "LICENSES/backend/prometheus-client/NOTICE": "4efa1874aeaa60f365f5797e617f1ff933e15e508eaf751e9848ed4413d7a7ae"
+      },
+      "license_metadata": "Apache-2.0 AND BSD-2-Clause",
+      "package": "prometheus-client",
+      "source": "Installed package in the project virtual environment",
+      "version": "0.26.0"
+    },
+    {
+      "declared_requirement": "psycopg[binary]<4.0,>=3.2",
+      "files": {
+        "LICENSES/backend/psycopg/LICENSE.txt": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+      },
+      "license_metadata": "LGPL-3.0-only",
+      "package": "psycopg",
+      "source": "Installed package in the project virtual environment",
+      "version": "3.3.6"
+    },
+    {
+      "declared_requirement": "pydantic<3.0,>=2.8",
+      "files": {
+        "LICENSES/backend/pydantic/LICENSE": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3"
+      },
+      "license_metadata": "MIT",
+      "package": "pydantic",
+      "source": "Installed package in the project virtual environment",
+      "version": "2.14.1"
+    },
+    {
+      "declared_requirement": "pydantic-settings<3.0,>=2.4",
+      "files": {
+        "LICENSES/backend/pydantic-settings/LICENSE": "eb355a753e020346d33d83bf9769135b89fc610568ac531a01c295bcee7fd998"
+      },
+      "license_metadata": "MIT",
+      "package": "pydantic-settings",
+      "source": "Installed package in the project virtual environment",
+      "version": "2.16.0"
+    },
+    {
+      "declared_requirement": "PyJWT[crypto]<3.0,>=2.8",
+      "files": {
+        "LICENSES/backend/pyjwt/AUTHORS.rst": "925ce43461029eedbf558ec0b7cf7fc4b045def5120ebb97937c70814071cf07",
+        "LICENSES/backend/pyjwt/LICENSE": "797a7a20231d4c433e9f1911db1731d06b5828b98f499819a034f7c0f56f5ce5"
+      },
+      "license_metadata": "MIT",
+      "package": "pyjwt",
+      "source": "Installed package in the project virtual environment",
+      "version": "2.15.1"
+    },
+    {
+      "declared_requirement": "pypdf<7.0,>=4.3",
+      "files": {
+        "LICENSES/backend/pypdf/LICENSE": "a97ac230e5f33ef10a5367a850eb01f91f1a0b064e34742c7794d2294557f524"
+      },
+      "license_metadata": "BSD-3-Clause",
+      "package": "pypdf",
+      "source": "Installed package in the project virtual environment",
+      "version": "6.20.1"
+    },
+    {
+      "declared_requirement": "pytesseract<1.0,>=0.3.10",
+      "files": {
+        "LICENSES/backend/pytesseract/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      "license_metadata": "Apache Software License",
+      "package": "pytesseract",
+      "source": "Installed package in the project virtual environment",
+      "version": "0.3.13"
+    },
+    {
+      "declared_requirement": "python-docx<2.0,>=1.1",
+      "files": {
+        "LICENSES/backend/python-docx/LICENSE": "7652f271e46d0d533e9dc463f3b5fcbdcacf4d6a9c8d6b554d15efd0f37f6132"
+      },
+      "license_metadata": "MIT License",
+      "package": "python-docx",
+      "source": "Installed package in the project virtual environment",
+      "version": "1.2.0"
+    },
+    {
+      "declared_requirement": "python-multipart<1.0,>=0.0.9",
+      "files": {
+        "LICENSES/backend/python-multipart/LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      "license_metadata": "Apache-2.0",
+      "package": "python-multipart",
+      "source": "Installed package in the project virtual environment",
+      "version": "0.0.32"
+    },
+    {
+      "declared_requirement": "python-pptx<2.0,>=1.0",
+      "files": {
+        "LICENSES/backend/python-pptx/LICENSE": "7652f271e46d0d533e9dc463f3b5fcbdcacf4d6a9c8d6b554d15efd0f37f6132"
+      },
+      "license_metadata": "MIT License",
+      "package": "python-pptx",
+      "source": "Installed package in the project virtual environment",
+      "version": "1.0.2"
+    },
+    {
+      "declared_requirement": "qdrant-client<2.0,>=1.16",
+      "files": {
+        "LICENSES/backend/qdrant-client/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      "license_metadata": "Apache Software License",
+      "package": "qdrant-client",
+      "source": "Installed package in the project virtual environment",
+      "version": "1.19.1"
+    },
+    {
+      "declared_requirement": "rank-bm25<1.0,>=0.2.2",
+      "files": {
+        "LICENSES/backend/rank-bm25/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      "license_metadata": "Apache2.0",
+      "package": "rank-bm25",
+      "source": "Installed package in the project virtual environment",
+      "version": "0.2.2"
+    },
+    {
+      "declared_requirement": "sentence-transformers<6.0,>=3.0",
+      "files": {
+        "LICENSES/backend/sentence-transformers/LICENSE": "624b030fd62b8b989dd502d5bb6322cbc0dbb524ab9c9708f32efe33d7275735",
+        "LICENSES/backend/sentence-transformers/NOTICE.txt": "95f2f1af3516527c6d19d2ba6e0bec05140a6a360fcebb56dc48debae3253867"
+      },
+      "license_metadata": "Apache-2.0",
+      "package": "sentence-transformers",
+      "source": "Installed package in the project virtual environment",
+      "version": "5.7.0"
+    },
+    {
+      "declared_requirement": "sqlalchemy<3.0,>=2.0",
+      "files": {
+        "LICENSES/backend/sqlalchemy/AUTHORS": "11c9de6af24a1ce9db33019364c1c2441509d7dda13dc0949f1a4b83621b2195",
+        "LICENSES/backend/sqlalchemy/LICENSE": "9bb754071e711cf75728b9051b170bfb8f9e3b879c08386c96a36989c42cd5f1"
+      },
+      "license_metadata": "MIT",
+      "package": "sqlalchemy",
+      "source": "Installed package in the project virtual environment",
+      "version": "2.1.4"
+    },
+    {
+      "declared_requirement": "torch",
+      "files": {
+        "LICENSES/backend/torch/LICENSE": "0fc92425d130d9c87a5eb7427082e3afdbff6ef169bc678e15abba4c2d37c934",
+        "LICENSES/backend/torch/third_party/FP16/LICENSE": "68349589306bdfa3631ac7f84633956bf21b6a448ed5e43383ea75a8a5f54e4c",
+        "LICENSES/backend/torch/third_party/FXdiv/LICENSE": "9e7b48284b1aef91999d1967d093711bab8f3bbbaf31e0670ab7a3af077c0a2b",
+        "LICENSES/backend/torch/third_party/NNPACK/LICENSE": "a4dadeb3d59219de6cdf5cb6bf920760103eed9ae5af2e71b0e8462645397b66",
+        "LICENSES/backend/torch/third_party/NVTX/LICENSE.txt": "c3b19baa37cf18bac07b65700824acadcfa617316f02af10d3852ed20f4f6ab8",
+        "LICENSES/backend/torch/third_party/NVTX/docs/LICENSE.txt": "c3b19baa37cf18bac07b65700824acadcfa617316f02af10d3852ed20f4f6ab8",
+        "LICENSES/backend/torch/third_party/NVTX/python/LICENSE.txt": "c3b19baa37cf18bac07b65700824acadcfa617316f02af10d3852ed20f4f6ab8",
+        "LICENSES/backend/torch/third_party/NVTX/rust/LICENSE": "4baebe905073b57ce85f6a0aeb242cac589181f6574c0dc87993c25d9bcf4775",
+        "LICENSES/backend/torch/third_party/NVTX/tools/docs/github-markdown-css/LICENSE": "fcf1a18be2e25ba82acf2c59821b030d8ee764e4e201db6ef3c51900d385515f",
+        "LICENSES/backend/torch/third_party/VulkanMemoryAllocator/LICENSE.txt": "e5fc8b0b0357a75d63649c8f2552576aaa6941c361a013710bb53afc64d3a8aa",
+        "LICENSES/backend/torch/third_party/XNNPACK/LICENSE": "4805a18e3c617424da5b7f6d8b9fde3df2fb6a5e26a6b6663a6cdb66db664d8c",
+        "LICENSES/backend/torch/third_party/aiter/3rdparty/composable_kernel/LICENSE": "99ec4452f4047b6c53016a502bf94451eb317eff5aab5f63cebc16f94020d64f",
+        "LICENSES/backend/torch/third_party/aiter/3rdparty/composable_kernel/docs/LICENSE.rst": "81c3c62d810d7277f0583179df2a28a997b013f389f97778e9e7480114e0ca06",
+        "LICENSES/backend/torch/third_party/aiter/LICENSE": "844e3a38ca6f748e10eb63f07eb343ddca3b5a0a6bb40b0f621fcc54ea03deb3",
+        "LICENSES/backend/torch/third_party/benchmark/LICENSE": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+        "LICENSES/backend/torch/third_party/composable_kernel/LICENSE": "99ec4452f4047b6c53016a502bf94451eb317eff5aab5f63cebc16f94020d64f",
+        "LICENSES/backend/torch/third_party/composable_kernel/docs/LICENSE.rst": "81c3c62d810d7277f0583179df2a28a997b013f389f97778e9e7480114e0ca06",
+        "LICENSES/backend/torch/third_party/cpp-httplib/LICENSE": "bb546eae5924d8ee842e0e567e6d533c5824bdebccf605f99a5b3429034e6697",
+        "LICENSES/backend/torch/third_party/cpuinfo/LICENSE": "8477bdd6a4d9f5178e5dfda1e32239c7b09c9d6da3804ae3e5c1a80210c0dd21",
+        "LICENSES/backend/torch/third_party/cpuinfo/deps/clog/LICENSE": "8c29231fd0034d4b1caaae8c0a63bce71f95cd8c4b0494c8588930b75c3d2155",
+        "LICENSES/backend/torch/third_party/cudnn_frontend/LICENSE.txt": "b6fe452605fe29245f0cbafa724b42df94a5e170bedb9d45bc9cfaa4883ad907",
+        "LICENSES/backend/torch/third_party/cutlass/LICENSE.txt": "10e174914fb737aec2d32762bd2e45861acb5ebf1656bee6cf575a6019a08cf0",
+        "LICENSES/backend/torch/third_party/cutlass/python/LICENSE.txt": "932c16f6c4f0187eda3af18df07300f8807eda85ca974bf46c5ed11fd91e5c2f",
+        "LICENSES/backend/torch/third_party/fbgemm/LICENSE": "5d5d5b022ecf828c796a64ad7afcfd62971bf58a52b71668cd48137ca02824c5",
+        "LICENSES/backend/torch/third_party/fbgemm/external/composable_kernel/LICENSE": "99ec4452f4047b6c53016a502bf94451eb317eff5aab5f63cebc16f94020d64f",
+        "LICENSES/backend/torch/third_party/fbgemm/external/composable_kernel/docs/LICENSE.rst": "81c3c62d810d7277f0583179df2a28a997b013f389f97778e9e7480114e0ca06",
+        "LICENSES/backend/torch/third_party/fbgemm/external/cpuinfo/LICENSE": "8477bdd6a4d9f5178e5dfda1e32239c7b09c9d6da3804ae3e5c1a80210c0dd21",
+        "LICENSES/backend/torch/third_party/fbgemm/external/cpuinfo/deps/clog/LICENSE": "8c29231fd0034d4b1caaae8c0a63bce71f95cd8c4b0494c8588930b75c3d2155",
+        "LICENSES/backend/torch/third_party/fbgemm/external/cutlass/LICENSE.txt": "3288ff56f62ade1ef032bd860b6d92482f83f1d3073ad5125b87228b9c11e0a8",
+        "LICENSES/backend/torch/third_party/fbgemm/external/cutlass/python/LICENSE.txt": "6b9e8b964c2a90f7743107a23bccec9ebc6f5a47d4a8fa3d986aa6f51f86da68",
+        "LICENSES/backend/torch/third_party/fbgemm/external/googletest/LICENSE": "46c35a3c9ac8ef63c16ca69b5cf0166df9fcdb789e318175c92a219de517b8e7",
+        "LICENSES/backend/torch/third_party/fbgemm/external/hipify_torch/LICENSE.txt": "e63d8a0f5ab5cc02d848c6ef51b7bea58644a07223aa0acdb905260a1031b2e6",
+        "LICENSES/backend/torch/third_party/fbgemm/fbgemm_gpu/docs/src/general/LICENSE.rst": "4f8f489489bc1ac9608b13243e6dbeb28070cefd6da94de0784cc919afbf10f6",
+        "LICENSES/backend/torch/third_party/fbgemm/fbgemm_gpu/experimental/hstu/LICENSE": "c364d38c8ee8070159ad68f56a8bab4917b8d020548da33a01e036505c8e4add",
+        "LICENSES/backend/torch/third_party/fbgemm/fbgemm_gpu/src/quantize_ops/mx/LICENSE": "9906940f61b1f0b533fa7d99baf55178b2808fbe113ea51dfbfad8572ccd5f2b",
+        "LICENSES/backend/torch/third_party/fbgemm/fbgemm_gpu/test/quantize/mx/LICENSE": "9906940f61b1f0b533fa7d99baf55178b2808fbe113ea51dfbfad8572ccd5f2b",
+        "LICENSES/backend/torch/third_party/flash-attention/LICENSE": "c364d38c8ee8070159ad68f56a8bab4917b8d020548da33a01e036505c8e4add",
+        "LICENSES/backend/torch/third_party/flash-attention/csrc/composable_kernel/LICENSE": "99ec4452f4047b6c53016a502bf94451eb317eff5aab5f63cebc16f94020d64f",
+        "LICENSES/backend/torch/third_party/flash-attention/csrc/composable_kernel/docs/LICENSE.rst": "81c3c62d810d7277f0583179df2a28a997b013f389f97778e9e7480114e0ca06",
+        "LICENSES/backend/torch/third_party/flash-attention/csrc/cutlass/LICENSE.txt": "3288ff56f62ade1ef032bd860b6d92482f83f1d3073ad5125b87228b9c11e0a8",
+        "LICENSES/backend/torch/third_party/flash-attention/csrc/cutlass/python/LICENSE.txt": "6b9e8b964c2a90f7743107a23bccec9ebc6f5a47d4a8fa3d986aa6f51f86da68",
+        "LICENSES/backend/torch/third_party/flash-attention/flash_attn/cute/LICENSE": "c364d38c8ee8070159ad68f56a8bab4917b8d020548da33a01e036505c8e4add",
+        "LICENSES/backend/torch/third_party/flash-attention/third_party/aiter/3rdparty/composable_kernel/LICENSE": "99ec4452f4047b6c53016a502bf94451eb317eff5aab5f63cebc16f94020d64f",
+        "LICENSES/backend/torch/third_party/flash-attention/third_party/aiter/3rdparty/composable_kernel/docs/LICENSE.rst": "81c3c62d810d7277f0583179df2a28a997b013f389f97778e9e7480114e0ca06",
+        "LICENSES/backend/torch/third_party/flash-attention/third_party/aiter/LICENSE": "844e3a38ca6f748e10eb63f07eb343ddca3b5a0a6bb40b0f621fcc54ea03deb3",
+        "LICENSES/backend/torch/third_party/flatbuffers/LICENSE": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+        "LICENSES/backend/torch/third_party/flatbuffers/dart/LICENSE": "35cf0c0dca02767d12b9a8c12ae1b6a1c08045f220df4a52b0e01563a568fe6b",
+        "LICENSES/backend/torch/third_party/flatbuffers/swift/LICENSE": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+        "LICENSES/backend/torch/third_party/fmt/LICENSE": "e53b24254a17f6acdaf967557c287dca7e920b22cc6290f6a84d57c34d942a6e",
+        "LICENSES/backend/torch/third_party/gemmlowp/gemmlowp/LICENSE": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+        "LICENSES/backend/torch/third_party/gloo/LICENSE": "6247f690b423835966eba51cad47b4c7d6a72ca226733dd1c473e4624fe6bb23",
+        "LICENSES/backend/torch/third_party/googletest/LICENSE": "46c35a3c9ac8ef63c16ca69b5cf0166df9fcdb789e318175c92a219de517b8e7",
+        "LICENSES/backend/torch/third_party/ideep/LICENSE": "e1b43a11adfb7a5bd52089243a273ab85f0a695d0437bb34a418969501392573",
+        "LICENSES/backend/torch/third_party/ideep/mkl-dnn/LICENSE": "b1dd911e534a75dd4dfd8dbc11a3193bd177c8390e7fcf462f98d2c8c235e112",
+        "LICENSES/backend/torch/third_party/ideep/mkl-dnn/third_party/gtest/LICENSE": "46c35a3c9ac8ef63c16ca69b5cf0166df9fcdb789e318175c92a219de517b8e7",
+        "LICENSES/backend/torch/third_party/ideep/mkl-dnn/third_party/opencl/LICENSE": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+        "LICENSES/backend/torch/third_party/kineto/LICENSE": "97729794764240cc12e0e22fe31b0cea824741c601bd09bd91b832e285e1f8c5",
+        "LICENSES/backend/torch/third_party/kineto/libkineto/third_party/dynolog_headers/LICENSE": "f08a94bfb0bdc1d7f1cb59badaf0f8c551b10db871185622dbf1fd036affa9cb",
+        "LICENSES/backend/torch/third_party/kineto/libkineto/third_party/fmt/LICENSE": "25b5db04aa6070c12ac518b91cbd0a59725c050ecb091456e6ebc3d3eeb369cf",
+        "LICENSES/backend/torch/third_party/kineto/libkineto/third_party/googletest/LICENSE": "46c35a3c9ac8ef63c16ca69b5cf0166df9fcdb789e318175c92a219de517b8e7",
+        "LICENSES/backend/torch/third_party/llvm-openmp/LICENSE.txt": "eb3eab74fe9245818659556acf23e81b8c8a24915a4a244a23804f3fcdf1fd9c",
+        "LICENSES/backend/torch/third_party/mimalloc/LICENSE": "82ade5d7d9b029044b5fbbc326207fc47c2d44ee4dd71e8a559c36d728217de9",
+        "LICENSES/backend/torch/third_party/miniz-3.0.2/LICENSE": "0115478d567121238cf6cc1c0c361926cf07a49d9e4c9e66da97fac6a01646b3",
+        "LICENSES/backend/torch/third_party/mslk/LICENSE": "322bba2f33f594948052de342fd7d5bd26892e2a92ba75fbb5a433eff0b229c7",
+        "LICENSES/backend/torch/third_party/mslk/external/composable_kernel/LICENSE": "99ec4452f4047b6c53016a502bf94451eb317eff5aab5f63cebc16f94020d64f",
+        "LICENSES/backend/torch/third_party/mslk/external/composable_kernel/docs/LICENSE.rst": "81c3c62d810d7277f0583179df2a28a997b013f389f97778e9e7480114e0ca06",
+        "LICENSES/backend/torch/third_party/mslk/external/cutlass/LICENSE.txt": "3288ff56f62ade1ef032bd860b6d92482f83f1d3073ad5125b87228b9c11e0a8",
+        "LICENSES/backend/torch/third_party/mslk/external/cutlass/python/LICENSE.txt": "6b9e8b964c2a90f7743107a23bccec9ebc6f5a47d4a8fa3d986aa6f51f86da68",
+        "LICENSES/backend/torch/third_party/mslk/external/googletest/LICENSE": "46c35a3c9ac8ef63c16ca69b5cf0166df9fcdb789e318175c92a219de517b8e7",
+        "LICENSES/backend/torch/third_party/mslk/external/hipify_torch/LICENSE.txt": "e63d8a0f5ab5cc02d848c6ef51b7bea58644a07223aa0acdb905260a1031b2e6",
+        "LICENSES/backend/torch/third_party/mslk/mslk/attention/flash_attn/LICENSE": "c364d38c8ee8070159ad68f56a8bab4917b8d020548da33a01e036505c8e4add",
+        "LICENSES/backend/torch/third_party/onnx/LICENSE": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+        "LICENSES/backend/torch/third_party/onnx/third_party/pybind11/LICENSE": "5494773a5dcf654c0c3c844fbb11cfc4f898ea0ea44cf467f29e5c99097da6e7",
+        "LICENSES/backend/torch/third_party/perfetto/LICENSE": "6bef87f6b4eda6c3cf0f42f780967e192df6412e4933f0ffb106638629aa3364",
+        "LICENSES/backend/torch/third_party/protobuf/LICENSE": "f4df8b2457697851385d9ebb93267832c1dfa24e0e61881952f6b0c452663dc9",
+        "LICENSES/backend/torch/third_party/protobuf/third_party/benchmark/LICENSE": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+        "LICENSES/backend/torch/third_party/protobuf/third_party/googletest/LICENSE": "46c35a3c9ac8ef63c16ca69b5cf0166df9fcdb789e318175c92a219de517b8e7",
+        "LICENSES/backend/torch/third_party/protobuf/third_party/googletest/googlemock/LICENSE": "46c35a3c9ac8ef63c16ca69b5cf0166df9fcdb789e318175c92a219de517b8e7",
+        "LICENSES/backend/torch/third_party/protobuf/third_party/googletest/googlemock/scripts/generator/LICENSE": "e438ef741bf3660b5c54f4452d7c0b387c8557207cc3e9cda499e461a94df2b2",
+        "LICENSES/backend/torch/third_party/protobuf/third_party/googletest/googletest/LICENSE": "46c35a3c9ac8ef63c16ca69b5cf0166df9fcdb789e318175c92a219de517b8e7",
+        "LICENSES/backend/torch/third_party/protobuf/third_party/utf8_range/LICENSE": "2317ba964cb26897602b47271a156b2c9ee140d923fa25e8f2229f20d6f3a819",
+        "LICENSES/backend/torch/third_party/psimd/LICENSE": "6bc97741b2f00a1d0a2f8e9be4c8af7ff837f968fe8e494864caf57026cfdbcb",
+        "LICENSES/backend/torch/third_party/pthreadpool/LICENSE": "2aae36e3c88f88b5e8afff5ca8d05480745ba7ad7e8d62867293c604efc0ce46",
+        "LICENSES/backend/torch/third_party/pybind11/LICENSE": "5494773a5dcf654c0c3c844fbb11cfc4f898ea0ea44cf467f29e5c99097da6e7",
+        "LICENSES/backend/torch/third_party/python-peachpy/LICENSE.rst": "b74018ea5fe273c10868dec1c5b832865fa4cf5bc44715a004d172e0a49a3f23",
+        "LICENSES/backend/torch/third_party/sleef/LICENSE.txt": "beb8e42e9d6b4284e03304d05a81a0755200a965fc8d0a5e0aea1e84cf805d6e",
+        "LICENSES/backend/torch/third_party/tensorpipe/LICENSE.txt": "a51531fad20e44cae492c601bc0997d961c17a74f25f9473ff62eb70e108277d",
+        "LICENSES/backend/torch/third_party/tensorpipe/third_party/googletest/LICENSE": "46c35a3c9ac8ef63c16ca69b5cf0166df9fcdb789e318175c92a219de517b8e7",
+        "LICENSES/backend/torch/third_party/tensorpipe/third_party/googletest/googlemock/LICENSE": "46c35a3c9ac8ef63c16ca69b5cf0166df9fcdb789e318175c92a219de517b8e7",
+        "LICENSES/backend/torch/third_party/tensorpipe/third_party/googletest/googlemock/scripts/generator/LICENSE": "e438ef741bf3660b5c54f4452d7c0b387c8557207cc3e9cda499e461a94df2b2",
+        "LICENSES/backend/torch/third_party/tensorpipe/third_party/googletest/googletest/LICENSE": "46c35a3c9ac8ef63c16ca69b5cf0166df9fcdb789e318175c92a219de517b8e7",
+        "LICENSES/backend/torch/third_party/tensorpipe/third_party/libnop/LICENSE": "abd3ed80490d1d168f12f6ced5a558398640e6d375382c7b85d290689a222822",
+        "LICENSES/backend/torch/third_party/tensorpipe/third_party/libuv/LICENSE": "7aab26dd7e0e6661accc1fd9fc19410e01b466aa0ac36ea668b2013152a8ca23",
+        "LICENSES/backend/torch/third_party/tensorpipe/third_party/pybind11/LICENSE": "15619fd6ee80e905a159b8139f7791f5ae1dce142d5101d099404cc5cf1007ba",
+        "LICENSES/backend/torch/third_party/tensorpipe/third_party/pybind11/tools/clang/LICENSE.txt": "dcd8a8d43f2dc19ba6f879f3a7e96f59e66ecb195099f700dfdcfb50641c10c9"
+      },
+      "license_metadata": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT",
+      "package": "torch",
+      "source": "Installed package in the project virtual environment",
+      "version": "2.14.1"
+    },
+    {
+      "declared_requirement": "uvicorn[standard]<1.0,>=0.30",
+      "files": {
+        "LICENSES/backend/uvicorn/LICENSE.md": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371"
+      },
+      "license_metadata": "BSD-3-Clause",
+      "package": "uvicorn",
+      "source": "Installed package in the project virtual environment",
+      "version": "0.54.0"
+    },
+    {
+      "declared_requirement": "wandb<1.0,>=0.18",
+      "files": {
+        "LICENSES/backend/wandb/LICENSE": "8b338a449a463b1d4fac988638a4741ec35d941e49747d9dd19e0fedaeecb137"
+      },
+      "license_metadata": "MIT License",
+      "package": "wandb",
+      "source": "Installed package in the inspected Linux backend image",
+      "version": "0.31.2"
+    }
+  ]
+}

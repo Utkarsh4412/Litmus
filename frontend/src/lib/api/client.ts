@@ -193,7 +193,10 @@ async function parseBody<T>(r: Response): Promise<T> {
   }
 }
 
-async function request<T>(path: string, init: RequestInit, opts: RequestOptions = {}): Promise<T> {
+async function request<T>(
+  path: string, init: RequestInit, opts: RequestOptions = {},
+  readBody: (response: Response) => Promise<T> = parseBody<T>,
+): Promise<T> {
   const timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -210,7 +213,7 @@ async function request<T>(path: string, init: RequestInit, opts: RequestOptions 
     clearTimeout(timer);
   }
   if (!r.ok) throw await toError(r);
-  return parseBody<T>(r);
+  return readBody(r);
 }
 
 export async function post<T>(path: string, body: unknown, opts?: RequestOptions): Promise<T> {
@@ -227,6 +230,10 @@ export async function post<T>(path: string, body: unknown, opts?: RequestOptions
 
 export async function get<T>(path: string, opts?: RequestOptions): Promise<T> {
   return request<T>(path, { headers: requestHeaders(opts?.admin) }, opts);
+}
+
+export function getBlob(path: string): Promise<Blob> {
+  return request(path, { headers: requestHeaders() }, {}, (response) => response.blob());
 }
 
 export async function upload<T>(

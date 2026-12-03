@@ -185,7 +185,7 @@ class TestGraphRAG:
                 with patch("litmus.strategies.graph.neighbors") as mock_neighbors:
                     with patch("litmus.retrieval.retrieve.dense_search", new_callable=AsyncMock) as mock_search:
                         with patch("litmus.strategies.graph._fetch_chunks_by_id", new_callable=AsyncMock) as mock_fetch:
-                            with patch("litmus.strategies.graph.rerank_async") as mock_rerank:
+                            with patch("litmus.strategies.graph.rerank_scored_async") as mock_rerank:
                                 with patch("litmus.strategies.graph.describe_subgraph") as mock_describe:
                                     with patch("litmus.strategies.graph.generate_structured", new_callable=AsyncMock) as mock_gen:
                                         mock_graph = MagicMock()
@@ -196,7 +196,7 @@ class TestGraphRAG:
                                         mock_neighbors.return_value = ({"chunk_0", "chunk_1"}, {"entity3"})
                                         mock_search.return_value = chunks[:2]
                                         mock_fetch.return_value = chunks[2:]
-                                        mock_rerank.return_value = chunks[:3]
+                                        mock_rerank.return_value = RerankOutcome.unscored(chunks[:3])
                                         mock_describe.return_value = "Entity1 -> relation -> Entity2"
                                         mock_gen.return_value = {
                                             "text": "Graph-based answer [S3].",
@@ -228,7 +228,7 @@ class TestGraphRAG:
                 with patch("litmus.strategies.graph.neighbors") as mock_neighbors:
                     with patch("litmus.retrieval.retrieve.dense_search", new_callable=AsyncMock) as mock_search:
                         with patch("litmus.strategies.graph._fetch_chunks_by_id", new_callable=AsyncMock) as mock_fetch:
-                            with patch("litmus.strategies.graph.rerank_async") as mock_rerank:
+                            with patch("litmus.strategies.graph.rerank_scored_async") as mock_rerank:
                                 mock_graph = MagicMock()
                                 mock_graph.triples = [("e1", "rel", "e2")]
                                 mock_load.return_value = mock_graph
@@ -237,7 +237,7 @@ class TestGraphRAG:
                                 mock_neighbors.return_value = (set(), set())
                                 mock_search.return_value = []
                                 mock_fetch.return_value = []
-                                mock_rerank.return_value = []
+                                mock_rerank.return_value = RerankOutcome.unscored([])
 
                                 result = await strategy.run(
                                     "How is entity1 connected?",

@@ -1,11 +1,11 @@
 # Golden evaluation datasets
 
 Each dataset is a JSON Lines file with one question per line.
-`litmus.evaluation.metrics.load_dataset` loads it by name, without the `.jsonl` suffix:
+`app.eval.metrics.load_dataset` loads it by name, without the `.jsonl` suffix:
 
 ```bash
-python tools/measure_retrieval.py --dataset golden_v3            # retrieval only, free
-python tools/run_eval.py --dataset golden_v3 --strategy classic  # retrieval + LLM judge
+python scripts/measure_retrieval.py --dataset golden_v3            # retrieval only, free
+python scripts/run_eval.py --dataset golden_v3 --strategy classic  # retrieval + LLM judge
 ```
 
 ## Datasets
@@ -30,7 +30,7 @@ Required by the harness:
 |---|---|---|
 | `question` | string | The question sent to the pipeline |
 | `ideal_answer` | string | Reference answer for the judge's answer-correctness score |
-| `expected_sources` | list[string] | Document filenames that should be retrieved. Matching is by lowercased basename (`backend/src/litmus/evaluation/retrieval.py`). An empty list means retrieval is not scored |
+| `expected_sources` | list[string] | Document filenames that should be retrieved. Matching is by lowercased basename (`app/eval/retrieval.py`). An empty list means retrieval is not scored |
 
 Optional, added in `golden_v3` and `golden_fr_business_v1` (the harness ignores unknown
 fields):
@@ -89,7 +89,10 @@ metrics by category, filter on `question_type`.
   `dense_embeddings_vector_search.md` but 1024 in `embedding_models_guide.md`, and
   text-embedding-3-large is priced at $0.02 in one document and $0.13 per million
   tokens in another.
-- **Unanswerable questions.** The six metadata notes describe case-insensitive searches of `data/docs`. Default ingestion reads `data/docs` only. `--with-meta` additionally reads `README.md`, `docs/architecture.md` and `docs/guides/rag-walkthrough.md`; that optional corpus requires separate evaluation. The search terms are recorded in `notes`.
+- **Unanswerable questions.** For each one, the key terms were searched
+  case-insensitively in `data/docs` **and** in the top-level `README.md`, `EvalRAG.md`
+  and `LEARN.md`, because `scripts/ingest.py` ingests those files by default. The
+  search terms are recorded in `notes`.
 - **golden_fr_business_v1.** Every amount was recomputed in Python from the documents:
   invoice lines, discounts, VAT, penalties and register sums. Evidence quotes were
   checked verbatim in the same way.

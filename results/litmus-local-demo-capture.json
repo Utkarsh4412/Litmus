@@ -1,0 +1,241 @@
+{
+  "git_commit": "e9dbf7427b5c08e7c740ab6093db7d49ed35e092",
+  "dataset_version": "litmus-public-demo-v1",
+  "seed": null,
+  "date": "2026-11-25T20:49:35.4623076Z",
+  "configuration": {
+    "source_audit": "phase-1-docker-recheck.json",
+    "execution": "recorded local Docker demo",
+    "command": "pwsh -NoProfile -File tools/demo.ps1 -ProjectName litmus-demo-p1-check -Verify"
+  },
+  "models": {
+    "generator_provider": "local",
+    "ollama_model": "qwen3:1.7b",
+    "ollama_host": "http://ollama:11434",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "qdrant_collection": "litmus_demo_chunks"
+  },
+  "api_smoke": {
+    "question": "How does BM25 rank passages?",
+    "indexed_chunks": 2,
+    "ask": {
+      "strategy": "classic",
+      "provider": "local",
+      "model": "qwen3:1.7b",
+      "answer": "BM25 ranks passages by matching query terms, weighing rare terms more heavily than common ones, limiting the benefit of repeated occurrences, and normalizing for passage length. This approach allows BM25 to effectively prioritize relevant passages in information retrieval tasks.",
+      "refusal": false,
+      "grounded": true,
+      "citation_count": 1,
+      "sources": [
+        {
+          "document": "bm25.md",
+          "chunk_id": "95101cae66e6a3df:0",
+          "handle": "S1",
+          "quote": "# BM25 in the public Litmus demo\n\nBM25 ranks passages by matching query terms. It weighs rare query terms more than common terms, limits the benefit of repeated occurrences, and normalizes for passage length. BM25 is a sparse lexical retriever."
+        }
+      ],
+      "retrieval": {
+        "mode": "hybrid",
+        "reranker": "cross-encoder",
+        "counts": {
+          "dense": 2,
+          "sparse": 2,
+          "fused": 2,
+          "reranked": 2,
+          "final": 2
+        },
+        "degraded": []
+      },
+      "trace": null,
+      "latency_ms": 95643,
+      "estimated_cost_usd": null
+    },
+    "compare": [
+      {
+        "strategy": "classic",
+        "provider": "local",
+        "model": "qwen3:1.7b",
+        "answer": "BM25 ranks passages by matching query terms, weighing rare terms more heavily than common ones, limiting the benefit of repeated occurrences, and normalizing for passage length. This approach ensures that passages are ranked based on their relevance to the query, with adjustments made for term frequency and passage length.",
+        "refusal": false,
+        "grounded": true,
+        "citation_count": 1,
+        "sources": [
+          {
+            "document": "bm25.md",
+            "chunk_id": "95101cae66e6a3df:0",
+            "handle": "S1",
+            "quote": "# BM25 in the public Litmus demo\n\nBM25 ranks passages by matching query terms. It weighs rare query terms more than common terms, limits the benefit of repeated occurrences, and normalizes for passage length. BM25 is a sparse lexical retriever."
+          }
+        ],
+        "retrieval": {
+          "mode": "hybrid",
+          "reranker": "cross-encoder",
+          "counts": {
+            "dense": 2,
+            "sparse": 2,
+            "fused": 2,
+            "reranked": 2,
+            "final": 2
+          },
+          "degraded": []
+        },
+        "trace": [
+          {
+            "step": "retrieve",
+            "candidates": 2,
+            "kept": 2
+          },
+          {
+            "step": "generate",
+            "provider": "local",
+            "model": "qwen3:1.7b",
+            "mode": "json",
+            "chars": 1013
+          },
+          {
+            "step": "validate_citations",
+            "status": "answered",
+            "grounded": true,
+            "cited": [
+              "S1"
+            ],
+            "invalid": []
+          }
+        ],
+        "latency_ms": 33756,
+        "estimated_cost_usd": null
+      },
+      {
+        "strategy": "graph",
+        "provider": "local",
+        "model": "qwen3:1.7b",
+        "answer": "BM25 ranks passages by matching query terms. It weighs rare query terms more than common terms, limits the benefit of repeated occurrences, and normalizes for passage length. BM25 is a sparse lexical retriever.",
+        "refusal": false,
+        "grounded": true,
+        "citation_count": 1,
+        "sources": [
+          {
+            "document": "bm25.md",
+            "chunk_id": "95101cae66e6a3df:0",
+            "handle": "S1",
+            "quote": "# BM25 in the public Litmus demo\n\nBM25 ranks passages by matching query terms. It weighs rare query terms more than common terms, limits the benefit of repeated occurrences, and normalizes for passage length. BM25 is a sparse lexical retriever."
+          }
+        ],
+        "retrieval": {
+          "mode": "hybrid",
+          "reranker": "cross-encoder",
+          "counts": {
+            "dense": 2,
+            "sparse": 2,
+            "fused": 2,
+            "reranked": 2,
+            "final": 2
+          },
+          "degraded": []
+        },
+        "trace": [
+          {
+            "step": "extract_entities",
+            "entities": [
+              "BM25",
+              "passages"
+            ]
+          },
+          {
+            "step": "graph_walk",
+            "chunks_from_graph": 2,
+            "related_entities": [
+              "passage length",
+              "query terms",
+              "rare query terms",
+              "repeated occurrences",
+              "retrieval algorithm",
+              "sparse lexical retrieval",
+              "sparse retrieval algorithm"
+            ]
+          },
+          {
+            "step": "vector_search",
+            "chunks_from_vectors": 2
+          },
+          {
+            "step": "rerank",
+            "kept": 2,
+            "reranker": "cross-encoder"
+          },
+          {
+            "step": "generate",
+            "mode": "json",
+            "chars": 919
+          },
+          {
+            "step": "validate_citations",
+            "status": "answered",
+            "grounded": true,
+            "cited": [
+              "S1"
+            ],
+            "invalid": []
+          }
+        ],
+        "latency_ms": 51496,
+        "estimated_cost_usd": null
+      },
+      {
+        "strategy": "agentic",
+        "provider": "local",
+        "model": "qwen3:1.7b",
+        "answer": "[S1] BM25 is a sparse lexical retriever that ranks passages by matching query terms, weighing rare query terms more than common terms, and limiting the benefit of repeated occurrences, while normalizing for passage length. [S2] Hybrid retrieval in the public Litmus demo combines dense semantic search with sparse BM25 search, using reciprocal rank fusion to combine the two ranked lists.",
+        "refusal": false,
+        "grounded": true,
+        "citation_count": 2,
+        "sources": [
+          {
+            "document": "hybrid.md",
+            "chunk_id": "4c1681e819c5ed2d:0",
+            "handle": "S1",
+            "quote": "# Hybrid retrieval in the public Litmus demo\n\nHybrid retrieval combines dense semantic search with sparse BM25 search. Reciprocal rank fusion combines the two ranked lists using positions in the lists. A cross-encoder then scores each candidate passage together with the question "
+          },
+          {
+            "document": "bm25.md",
+            "chunk_id": "95101cae66e6a3df:0",
+            "handle": "S2",
+            "quote": "# BM25 in the public Litmus demo\n\nBM25 ranks passages by matching query terms. It weighs rare query terms more than common terms, limits the benefit of repeated occurrences, and normalizes for passage length. BM25 is a sparse lexical retriever."
+          }
+        ],
+        "retrieval": {
+          "mode": "hybrid",
+          "reranker": "none",
+          "counts": {
+            "dense": 2,
+            "sparse": 2,
+            "fused": 2,
+            "reranked": 0,
+            "final": 2
+          },
+          "degraded": []
+        },
+        "trace": [
+          {
+            "step": "tool",
+            "tool": "search",
+            "iteration": 1
+          },
+          {
+            "step": "validate_citations",
+            "status": "answered",
+            "grounded": true,
+            "cited": [
+              "S1",
+              "S2"
+            ],
+            "invalid": []
+          }
+        ],
+        "latency_ms": 58582,
+        "estimated_cost_usd": null
+      }
+    ]
+  }
+}

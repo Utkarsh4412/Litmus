@@ -45,7 +45,7 @@ Instrument Sans, Newsreader and JetBrains Mono use the SIL Open Font License 1.1
 - `loose-envify` 1.4.0: MIT. [LICENSE](LICENSES/dependencies/loose-envify/LICENSE)
 - `object-assign` 4.1.1: MIT. [license](LICENSES/dependencies/object-assign/license)
 - `prop-types` 15.8.1: MIT. [LICENSE](LICENSES/dependencies/prop-types/LICENSE)
-- `prop-types/node_modules/react-is` 16.13.1: MIT. [LICENSE](LICENSES/dependencies/prop-types/node_modules/react-is/LICENSE)
+- `react-is` 16.13.1: MIT. [LICENSE](LICENSES/dependencies/react-is/16.13.1/LICENSE)
 - `react` 18.3.1: MIT. [LICENSE](LICENSES/dependencies/react/LICENSE)
 - `react-dom` 18.3.1: See upstream package. [LICENSE](LICENSES/dependencies/react-dom/LICENSE)
 - `react-is` 18.3.1: MIT. [LICENSE](LICENSES/dependencies/react-is/LICENSE)
@@ -53,13 +53,13 @@ Instrument Sans, Newsreader and JetBrains Mono use the SIL Open Font License 1.1
 - `react-router-dom` 7.18.3: MIT. [LICENSE.md](LICENSES/dependencies/react-router-dom/LICENSE.md)
 - `react-smooth` 4.0.4: MIT. [LICENSE](LICENSES/dependencies/react-smooth/LICENSE)
 - `react-transition-group` 4.4.5: BSD-3-Clause. [LICENSE](LICENSES/dependencies/react-transition-group/LICENSE)
-- `react-transition-group/node_modules/@babel/runtime` 7.29.7: See upstream package. [LICENSE](LICENSES/dependencies/react-transition-group/node_modules/@babel/runtime/LICENSE)
-- `react-transition-group/node_modules/dom-helpers` 5.2.1: See upstream package. [LICENSE](LICENSES/dependencies/react-transition-group/node_modules/dom-helpers/LICENSE)
+- `@babel/runtime` 7.29.7: MIT. [LICENSE](LICENSES/dependencies/@babel/runtime/LICENSE)
+- `dom-helpers` 5.2.1: MIT. [LICENSE](LICENSES/dependencies/dom-helpers/LICENSE)
 - `recharts` 2.15.4: See upstream package. [LICENSE](LICENSES/dependencies/recharts/LICENSE)
 - `recharts-scale` 0.4.5: MIT. [LICENSE](LICENSES/dependencies/recharts-scale/LICENSE)
 - `scheduler` 0.23.2: MIT. [LICENSE](LICENSES/dependencies/scheduler/LICENSE)
 - `set-cookie-parser` 2.7.2: MIT. [LICENSE](LICENSES/dependencies/set-cookie-parser/LICENSE)
 - `tiny-invariant` 1.3.3: MIT. [LICENSE](LICENSES/dependencies/tiny-invariant/LICENSE)
-- `victory-vendor` 36.9.2: See upstream package. Vendored dependency notices are in [LICENSES/dependencies/victory-vendor](LICENSES/dependencies/victory-vendor).
+- `victory-vendor` 36.9.2: [Project MIT license](LICENSES/dependencies/victory-vendor/LICENSE) and [vendored license texts](LICENSES/dependencies/victory-vendor/vendored).
 
 The application license is [LICENSE](LICENSE). Upstream notices are reproduced verbatim.

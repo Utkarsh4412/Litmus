@@ -44,6 +44,7 @@ def capabilities(settings: Settings) -> dict[str, Any]:
     """Per-feature availability for the current configuration."""
     provider = settings.generator_provider
     has_anthropic = bool(settings.anthropic_api_key)
+    graph_and_tools = provider == "local" or has_anthropic
     models = {
         "anthropic": settings.generator_model,
         "openai": settings.openai_generator_model,
@@ -63,9 +64,9 @@ def capabilities(settings: Settings) -> dict[str, Any]:
             **_cap(gen_ok, gen_reason),
         },
         "classic": _cap(gen_ok, gen_reason),
-        "graph": _cap(has_anthropic, _ANTHROPIC_ONLY),
-        "agentic": _cap(has_anthropic, _ANTHROPIC_ONLY),
+        "graph": _cap(graph_and_tools, _ANTHROPIC_ONLY),
+        "agentic": _cap(graph_and_tools, _ANTHROPIC_ONLY),
         "judge": _cap(has_anthropic, _ANTHROPIC_ONLY),
-        "graph_build": _cap(has_anthropic, _ANTHROPIC_ONLY),
+        "graph_build": _cap(graph_and_tools, _ANTHROPIC_ONLY),
         "advisor_llm": _cap(has_anthropic, "uses the heuristic profile (no ANTHROPIC_API_KEY)"),
     }

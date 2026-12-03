@@ -1,4 +1,4 @@
-/* Data surfaces stay opaque so labels and marks remain readable. */
+/* Opaque data only. P6b chrome/background/effects rules are deliberately untouched. */
 .evidence-score { border-bottom: 1px solid var(--edge); padding-bottom: var(--space-4); color: var(--ink); }
 .score-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3); font-size: var(--type-sm); }
 .score-heading strong { font-size: var(--type-xl); font-weight: 500; font-variant-numeric: tabular-nums; }
